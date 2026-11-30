@@ -261,16 +261,16 @@ function MainDashboard() {
   // If Firebase is checking authentication state
   if (authLoading) {
     return (
-      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#0b0f17] text-white space-y-4">
-        <div className="w-44 h-[78px] rounded-2xl bg-white shadow-2xl shadow-sky-950/40 ring-1 ring-white/20 overflow-hidden flex items-center justify-center">
+      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-app text-ink space-y-4">
+        <div className="w-44 h-[78px] rounded-card bg-white border border-line overflow-hidden flex items-center justify-center">
           <img
             src="/assets/aistudio/odoo-data-report_0b974500.png"
             alt="Logo Odoo Data Report"
             className="w-full h-full object-cover object-center"
           />
         </div>
-        <div className="w-8 h-8 border-4 border-sky-500/30 border-t-sky-500 rounded-full animate-spin" />
-        <p className="text-xs text-slate-400 font-medium">Chargement de votre session sécurisée...</p>
+        <RefreshCw className="w-5 h-5 text-mut animate-spin" strokeWidth={1.9} />
+        <p className="text-[12px] text-mut font-medium">Chargement de votre session sécurisée...</p>
       </div>
     );
   }
@@ -281,7 +281,7 @@ function MainDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0b0f17] text-slate-900 dark:text-slate-100 flex font-sans transition-colors">
+    <div className="min-h-screen bg-app text-ink flex font-sans">
       
       {/* Fixed Left Sidebar matching mockup */}
       <Sidebar
@@ -305,47 +305,49 @@ function MainDashboard() {
       />
 
       {/* Main App Container with Left Sidebar Margin on Desktop */}
-      <div className="flex-1 min-w-0 lg:pl-64 flex flex-col min-h-screen">
+      <div className="flex-1 min-w-0 lg:pl-[236px] flex flex-col min-h-screen">
         
         {/* Top Navbar */}
         <TopNav
+          activeView={activeView}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
           onRefreshData={() => handleRefresh(true)}
           isRefreshing={isLoading}
           onOpenSettings={() => setIsConnectionModalOpen(true)}
           onOpenRulesModal={() => setIsRulesModalOpen(true)}
           connectionState={connectionState}
+          badges={badges}
           onSearchGlobal={(q) => setGlobalSearchQuery(q)}
           globalSearchQuery={globalSearchQuery}
         />
 
         {/* Main Content Area */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-7 py-[22px]">
           
           {/* Banner Alert for Demo Mode */}
           {connectionState.isDemoMode && (
-            <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-sky-500/10 via-indigo-500/10 to-blue-500/10 border border-sky-200/80 dark:border-sky-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
-              <div className="flex items-center space-x-3">
-                <div className="p-2 rounded-xl bg-sky-500 text-white shrink-0 shadow-xs">
-                  <Sparkles className="w-5 h-5" />
+            <div className="mb-4 px-[18px] py-3.5 rounded-card bg-panel border border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4" strokeWidth={1.9} />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <h4 className="text-[13px] font-bold text-ink flex items-center gap-2 flex-wrap">
                     <span>Vous explorez le SaaS en <strong>Mode Démo Sandbox</strong></span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-mono">
+                    <span className="px-2 py-0.5 rounded-[5px] text-[10.5px] font-bold bg-wbg text-mut border border-line">
                       Odoo v17 Enterprise
                     </span>
                   </h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                  <p className="text-[11.5px] text-mut mt-0.5">
                     Toutes les fonctionnalités de recherche, calculs de rentabilité et exports sont actives avec des données d'exemple. Vous pouvez connecter votre propre instance Odoo à tout moment.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => setIsConnectionModalOpen(true)}
-                  className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-sky-500 hover:bg-sky-600 text-white shadow-xs transition-all whitespace-nowrap cursor-pointer shrink-0"
+                  className="px-3.5 py-2 text-[12px] font-bold rounded-ctl bg-acc hover:opacity-90 text-accink transition-opacity whitespace-nowrap cursor-pointer shrink-0"
                 >
                   Connecter mon Odoo
                 </button>
@@ -393,21 +395,21 @@ function MainDashboard() {
             <>
               {/* Fetch Error Display */}
               {fetchError && (
-                <div className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 flex items-start space-x-3">
-                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                <div className="mb-4 p-4 rounded-card bg-kobg border border-line text-ko flex items-start gap-3">
+                  <AlertCircle className="w-4 h-4 text-ko shrink-0 mt-0.5" strokeWidth={1.9} />
                   <div className="space-y-1 flex-1">
-                    <h4 className="text-xs font-bold">Erreur de communication Odoo</h4>
-                    <p className="text-xs">{fetchError}</p>
-                    <div className="pt-2 flex space-x-2">
+                    <h4 className="text-[12.5px] font-bold">Erreur de communication Odoo</h4>
+                    <p className="text-[12px] text-ink">{fetchError}</p>
+                    <div className="pt-2 flex gap-2">
                       <button
                         onClick={() => loadModelData(true)}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700 cursor-pointer"
+                        className="px-3 py-1.5 text-[12px] font-bold rounded-ctl bg-ko text-panel hover:opacity-90 cursor-pointer transition-opacity"
                       >
                         Réessayer
                       </button>
                       <button
                         onClick={() => setIsConnectionModalOpen(true)}
-                        className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-rose-300 dark:border-rose-700 hover:bg-rose-100 dark:hover:bg-rose-900/40 cursor-pointer"
+                        className="px-3 py-1.5 text-[12px] font-semibold rounded-ctl bg-panel border border-line text-ink hover:bg-hov cursor-pointer transition-colors"
                       >
                         Vérifier les identifiants
                       </button>
@@ -417,22 +419,22 @@ function MainDashboard() {
               )}
 
               {/* Model Tabs Bar */}
-              <div className="mb-6 flex items-center justify-between overflow-x-auto no-scrollbar gap-2 pb-1 border-b border-slate-200 dark:border-slate-800">
-                <div className="flex items-center space-x-1">
+              <div className="mb-4 flex items-center justify-between overflow-x-auto no-scrollbar gap-2 pb-2 border-b border-line">
+                <div className="flex items-center gap-1">
                   {SUPPORTED_MODELS.map((m) => {
                     const isActive = currentModel.id === m.id;
                     return (
                       <button
                         key={m.id}
                         onClick={() => handleSelectModel(m)}
-                        className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                        className={`flex items-center gap-2 px-3 py-1.5 rounded-ctl text-[12px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-white shadow-xs'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900'
+                            ? 'bg-ink text-panel'
+                            : 'text-mut hover:text-ink hover:bg-hov'
                         }`}
                       >
                         <span>{m.name}</span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className={`text-[10.5px] ${isActive ? 'text-panel/70' : 'text-mut'}`}>
                           {m.technicalName}
                         </span>
                       </button>
@@ -440,7 +442,7 @@ function MainDashboard() {
                   })}
                   <button
                     onClick={() => setIsCustomModelModalOpen(true)}
-                    className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-700 transition-colors cursor-pointer"
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-ctl text-[12px] font-semibold text-mut hover:text-ink hover:bg-hov border border-dashed border-line transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>+ Autre Modèle</span>
                   </button>
@@ -448,17 +450,17 @@ function MainDashboard() {
               </div>
 
               {/* Model Title & Description Header */}
-              <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div className="flex items-center space-x-2">
-                    <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-[21px] font-extrabold tracking-[-0.02em] text-ink">
                       {currentModel.name}
                     </h1>
-                    <span className="px-2 py-0.5 text-xs font-mono rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">
+                    <span className="px-2 py-0.5 text-[11px] rounded-[5px] bg-wbg text-mut border border-line font-bold">
                       {currentModel.technicalName}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-[12px] text-mut mt-0.5">
                     {currentModel.description}
                   </p>
                 </div>
@@ -527,11 +529,11 @@ function MainDashboard() {
       {/* Floating Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-5 right-5 z-50 animate-in slide-in-from-bottom-3 duration-200">
-          <div className="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl text-xs font-semibold">
+          <div className="flex items-center gap-2 px-4 py-2.5 rounded-ctl bg-ink text-panel border border-line text-[12px] font-semibold">
             {toastMessage.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 dark:text-emerald-600" />
+              <CheckCircle2 className="w-4 h-4 text-ok" strokeWidth={1.9} />
             ) : (
-              <Zap className="w-4 h-4 text-sky-400 dark:text-sky-600" />
+              <Zap className="w-4 h-4 text-acc" strokeWidth={1.9} />
             )}
             <span>{toastMessage.text}</span>
           </div>

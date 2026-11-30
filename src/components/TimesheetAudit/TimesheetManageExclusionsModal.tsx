@@ -7,10 +7,7 @@ import {
   HeartPulse, 
   Sparkles, 
   HelpCircle, 
-  Filter, 
   Search, 
-  Calendar,
-  AlertTriangle,
   CheckCircle2
 } from 'lucide-react';
 import { TimesheetExclusion } from '../../types/odoo';
@@ -76,36 +73,36 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
     switch (reason) {
       case 'valide':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-            <CheckCircle2 className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-okbg text-ok">
+            <CheckCircle2 className="w-3 h-3" strokeWidth={1.9} />
             <span>Validé conforme</span>
           </span>
         );
       case 'conge':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-            <Palmtree className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-accsoft text-accsoftink">
+            <Palmtree className="w-3 h-3" strokeWidth={1.9} />
             <span>Congé / RTT</span>
           </span>
         );
       case 'maladie':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
-            <HeartPulse className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-kobg text-ko">
+            <HeartPulse className="w-3 h-3" strokeWidth={1.9} />
             <span>Maladie / Arrêt</span>
           </span>
         );
       case 'ferie':
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-            <Sparkles className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-accsoft text-accsoftink">
+            <Sparkles className="w-3 h-3" strokeWidth={1.9} />
             <span>Jour Férié</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-            <HelpCircle className="w-3 h-3" />
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut border border-line">
+            <HelpCircle className="w-3 h-3" strokeWidth={1.9} />
             <span>Autre</span>
           </span>
         );
@@ -113,25 +110,25 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-center justify-center p-4">
+      <div className="bg-panel rounded-card border border-line w-full max-w-3xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[90vh] text-ink">
         
         {/* Header */}
-        <div className="p-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
-              <CalendarOff className="w-5 h-5" />
+        <div className="px-[18px] py-3.5 border-b border-line bg-hov flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <CalendarOff className="w-4 h-4" strokeWidth={1.9} />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-[14px] font-bold text-ink">
                   Gestion & Nettoyage des Justifications d'Absences
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">
+                <span className="px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold bg-wbg text-ink border border-line">
                   {exclusionsList.length} active(s)
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11.5px] text-mut mt-0.5">
                 Consultez, filtrez ou supprimez des congés et justifications enregistrés
               </p>
             </div>
@@ -139,51 +136,51 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
 
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-ctl text-mut hover:text-ink hover:bg-wbg flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.9} />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-[18px] overflow-y-auto space-y-4 flex-1">
 
           {/* Purge Success Banner */}
           {purgeSuccessMsg && (
-            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 flex items-center space-x-2 text-xs font-semibold">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="p-3 rounded-ctl bg-okbg border border-line text-ok flex items-center gap-2 text-[12px] font-semibold">
+              <CheckCircle2 className="w-4 h-4 text-ok shrink-0" strokeWidth={1.9} />
               <span>{purgeSuccessMsg}</span>
             </div>
           )}
 
           {/* Bulk Purge Box */}
-          <div className="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/60 space-y-3">
-            <div className="flex items-center space-x-2 text-rose-800 dark:text-rose-300">
-              <Trash2 className="w-4 h-4 text-rose-600" />
-              <span className="text-xs font-bold">Nettoyer / Supprimer une plage de dates entière</span>
+          <div className="p-4 rounded-card bg-kobg/50 border border-line space-y-2.5">
+            <div className="flex items-center gap-2 text-ko">
+              <Trash2 className="w-4 h-4 text-ko" strokeWidth={1.9} />
+              <span className="text-[12.5px] font-bold">Nettoyer / Supprimer une plage de dates entière</span>
             </div>
-            <p className="text-[11px] text-rose-700/80 dark:text-rose-400">
+            <p className="text-[11.5px] text-ink">
               Pratique si vous avez encodé des congés par erreur sur une période :
             </p>
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <div className="flex items-center space-x-1.5">
-                <span className="text-[11px] text-slate-500 font-medium">Du :</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11.5px] text-mut font-semibold">Du :</span>
                 <input
                   type="date"
                   value={purgeStart}
                   onChange={(e) => setPurgeStart(e.target.value)}
-                  className="px-2.5 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                  className="px-2.5 py-1.5 text-[12px] rounded-ctl bg-panel border border-line text-ink focus:outline-none focus:border-ink"
                 />
               </div>
 
-              <div className="flex items-center space-x-1.5">
-                <span className="text-[11px] text-slate-500 font-medium">Au :</span>
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11.5px] text-mut font-semibold">Au :</span>
                 <input
                   type="date"
                   value={purgeEnd}
                   onChange={(e) => setPurgeEnd(e.target.value)}
-                  className="px-2.5 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                  className="px-2.5 py-1.5 text-[12px] rounded-ctl bg-panel border border-line text-ink focus:outline-none focus:border-ink"
                 />
               </div>
 
@@ -191,7 +188,7 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
                 type="button"
                 onClick={handlePurgeRange}
                 disabled={!purgeStart || !purgeEnd || purgeStart > purgeEnd}
-                className="px-3 py-1 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer disabled:opacity-40"
+                className="px-3 py-1.5 text-[12px] font-bold rounded-ctl bg-ko hover:opacity-90 text-panel transition-opacity cursor-pointer disabled:opacity-40"
               >
                 Supprimer cette plage
               </button>
@@ -201,17 +198,17 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
           {/* Search and Filters */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="relative w-full sm:w-72">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-mut absolute left-3 top-2.5" strokeWidth={1.9} />
               <input
                 type="text"
                 placeholder="Rechercher par nom, date, motif..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:ring-1 focus:ring-purple-500"
+                className="w-full pl-8 pr-3 py-1.5 text-[12px] rounded-ctl bg-wbg border border-line text-ink placeholder:text-mut focus:outline-none focus:border-ink"
               />
             </div>
 
-            <div className="flex items-center space-x-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+            <div className="flex items-center gap-1 w-full sm:w-auto overflow-x-auto p-0.5 rounded-ctl border border-line bg-wbg">
               {[
                 { id: 'all', label: 'Tous' },
                 { id: 'valide', label: 'Validés' },
@@ -223,10 +220,10 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
                 <button
                   key={f.id}
                   onClick={() => setFilterReason(f.id)}
-                  className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-2.5 py-1 text-[11.5px] font-semibold rounded-[5px] transition-colors cursor-pointer whitespace-nowrap ${
                     filterReason === f.id
-                      ? 'bg-purple-600 text-white shadow-2xs'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
+                      ? 'bg-ink text-panel'
+                      : 'text-mut hover:text-ink'
                   }`}
                 >
                   {f.label}
@@ -236,55 +233,55 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
           </div>
 
           {/* Exclusions List */}
-          <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="border border-line rounded-card overflow-hidden bg-panel">
             {filteredList.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 text-xs space-y-1">
-                <CalendarOff className="w-8 h-8 mx-auto text-slate-300 dark:text-slate-600 mb-2" />
-                <span className="font-bold block text-slate-600 dark:text-slate-300">
+              <div className="p-8 text-center text-mut text-[12px] space-y-1">
+                <CalendarOff className="w-7 h-7 mx-auto text-mut mb-2" strokeWidth={1.9} />
+                <span className="font-bold block text-ink">
                   Aucune justification trouvée
                 </span>
-                <span className="text-[11px] block">
+                <span className="text-[11.5px] block">
                   {exclusionsList.length === 0 
                     ? 'Aucune absence n\'est actuellement enregistrée' 
                     : 'Modifiez vos filtres de recherche'}
                 </span>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
+              <div className="divide-y divide-line max-h-72 overflow-y-auto">
                 {filteredList.map(item => (
                   <div
                     key={item.id}
-                    className="p-3 bg-white dark:bg-slate-900 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-850 transition-colors"
+                    className="px-4 py-3 bg-panel flex items-center justify-between hover:bg-hov transition-colors gap-3"
                   >
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold text-xs shrink-0">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-8 h-8 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center font-bold text-[12px] shrink-0">
                         {item.employeeName.slice(0, 2).toUpperCase()}
                       </div>
-                      <div>
-                        <div className="flex items-center space-x-2">
-                          <span className="text-xs font-bold text-slate-900 dark:text-white">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[12.5px] font-bold text-ink truncate">
                             {item.employeeName}
                           </span>
-                          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                          <span className="text-[11.5px] font-semibold text-mut">
                             • {item.date}
                           </span>
                         </div>
                         {item.comment && (
-                          <span className="text-[11px] text-slate-400 block italic">
+                          <span className="text-[11.5px] text-mut block truncate">
                             « {item.comment} »
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center space-x-2.5">
+                    <div className="flex items-center gap-2 shrink-0">
                       {getReasonBadge(item.reason)}
                       <button
                         onClick={() => onRemoveExclusion(item.employeeId, item.date)}
                         title="Supprimer cette justification"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-ctl text-mut hover:text-ko hover:bg-kobg transition-colors cursor-pointer"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-4 h-4" strokeWidth={1.9} />
                       </button>
                     </div>
                   </div>
@@ -296,10 +293,10 @@ export const TimesheetManageExclusionsModal: React.FC<TimesheetManageExclusionsM
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex justify-end">
+        <div className="px-[18px] py-3.5 border-t border-line bg-hov flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-ctl text-[12px] font-bold bg-ink text-panel hover:opacity-90 transition-opacity cursor-pointer"
           >
             Fermer
           </button>

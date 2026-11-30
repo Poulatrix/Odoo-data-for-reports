@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Search, Sparkles, Layers, ArrowRight } from 'lucide-react';
+import { X, Search, Layers, ArrowRight } from 'lucide-react';
 import { OdooModelConfig } from '../types/odoo';
 
 interface CustomModelModalProps {
@@ -65,53 +65,53 @@ export const CustomModelModal: React.FC<CustomModelModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-lg overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-in fade-in duration-150">
+      <div className="bg-panel rounded-card border border-line w-full max-w-lg overflow-hidden flex flex-col text-ink">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400">
-              <Layers className="w-5 h-5" />
+        <div className="px-[18px] py-3.5 border-b border-line flex items-center justify-between bg-hov">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <Layers className="w-4 h-4" strokeWidth={1.9} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-[14px] font-bold text-ink">
                 Explorer un autre modèle Odoo
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11.5px] text-mut">
                 Saisissez le nom technique de n'importe quel modèle Odoo
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-ctl text-mut hover:text-ink hover:bg-wbg flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.9} />
           </button>
         </div>
 
         {/* Body */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-[18px] space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-              Nom technique du modèle Odoo <span className="text-rose-500">*</span>
+            <label className="block text-[12px] font-semibold text-ink">
+              Nom technique du modèle Odoo <span className="text-ko">*</span>
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
               <input
                 type="text"
                 value={modelTechnicalName}
                 onChange={(e) => setModelTechnicalName(e.target.value)}
                 placeholder="ex: stock.picking, mrp.production, project.task"
-                className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono"
+                className="w-full pl-9 pr-3 py-2 text-[12.5px] rounded-ctl border border-line bg-wbg text-ink placeholder:text-mut focus:outline-none focus:border-ink"
                 required
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label className="block text-[12px] font-semibold text-ink">
               Nom d'affichage personnalisé (facultatif)
             </label>
             <input
@@ -119,14 +119,14 @@ export const CustomModelModal: React.FC<CustomModelModalProps> = ({
               value={modelDisplayName}
               onChange={(e) => setModelDisplayName(e.target.value)}
               placeholder="ex: Livraisons & Réceptions"
-              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 text-[12.5px] rounded-ctl border border-line bg-wbg text-ink placeholder:text-mut focus:outline-none focus:border-ink"
             />
           </div>
 
           {/* Quick Suggestions */}
-          <div className="pt-2">
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block mb-2">
-              Modèles courants :
+          <div className="pt-1">
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-mut block mb-2">
+              Modèles courants
             </span>
             <div className="grid grid-cols-2 gap-2">
               {COMMON_SUGGESTIONS.map((sug) => (
@@ -134,13 +134,13 @@ export const CustomModelModal: React.FC<CustomModelModalProps> = ({
                   key={sug.id}
                   type="button"
                   onClick={() => handleSelectSuggestion(sug)}
-                  className="p-2 text-left rounded-xl border border-slate-200 dark:border-slate-800 hover:border-purple-300 dark:hover:border-purple-700 bg-slate-50 dark:bg-slate-800/40 hover:bg-purple-50/50 dark:hover:bg-purple-950/30 transition-all text-xs cursor-pointer group"
+                  className="p-2.5 text-left rounded-ctl border border-line bg-wbg hover:bg-hov hover:border-ink transition-colors text-[12px] cursor-pointer group"
                 >
-                  <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                  <div className="font-semibold text-ink flex items-center justify-between gap-1">
                     <span className="truncate">{sug.name}</span>
-                    <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-purple-600 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="w-3.5 h-3.5 text-mut group-hover:text-ink transition-transform group-hover:translate-x-0.5 shrink-0" strokeWidth={1.9} />
                   </div>
-                  <div className="text-[10px] font-mono text-purple-600 dark:text-purple-400 mt-0.5">
+                  <div className="text-[11px] font-semibold text-mut mt-0.5">
                     {sug.id}
                   </div>
                 </button>
@@ -149,18 +149,18 @@ export const CustomModelModal: React.FC<CustomModelModalProps> = ({
           </div>
 
           {/* Action buttons */}
-          <div className="pt-4 flex justify-end space-x-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="pt-4 flex justify-end gap-2 border-t border-line">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="px-3.5 py-2 text-[12px] font-semibold rounded-ctl bg-panel border border-line text-mut hover:text-ink hover:bg-hov transition-colors cursor-pointer"
             >
               Annuler
             </button>
             <button
               type="submit"
               disabled={!modelTechnicalName.trim()}
-              className="px-5 py-2 text-xs font-semibold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition-all disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 text-[12px] font-bold rounded-ctl bg-acc hover:opacity-90 text-accink transition-opacity disabled:opacity-50 cursor-pointer"
             >
               Charger le modèle
             </button>

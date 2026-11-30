@@ -7,12 +7,12 @@ import {
   ArrowRight, 
   Eye, 
   EyeOff, 
-  Database, 
   KeyRound, 
   Sparkles, 
   CheckCircle2, 
   AlertCircle,
-  Server
+  Server,
+  RefreshCw
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -125,38 +125,32 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-slate-950 text-slate-100 relative overflow-hidden selection:bg-purple-500 selection:text-white">
-      
-      {/* Background radial glow accents */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-slate-900/50 rounded-full blur-2xl pointer-events-none" />
-
-      <div className="w-full max-w-md relative z-10">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-app text-ink">
+      <div className="w-full max-w-md">
         
         {/* Brand Header */}
         <div className="text-center mb-6 space-y-2.5">
-          <div className="mx-auto w-52 h-[92px] rounded-2xl bg-white shadow-2xl shadow-sky-950/40 ring-1 ring-white/20 overflow-hidden flex items-center justify-center">
+          <div className="mx-auto w-48 h-[84px] rounded-card bg-white border border-line overflow-hidden flex items-center justify-center">
             <img
               src="/assets/aistudio/odoo-data-report_0b974500.png"
               alt="Logo Odoo Data Report - Ecomi Drive"
               className="w-full h-full object-cover object-center"
             />
           </div>
-          <h1 className="text-2xl font-black tracking-tight text-white">
-            Ecomi <span className="text-sky-400">Drive</span>
+          <h1 className="text-[21px] font-extrabold tracking-[-0.02em] text-ink">
+            Ecomi Drive
           </h1>
-          <p className="text-xs text-sky-300/80 font-medium max-w-xs mx-auto italic">
-            "Accroche-toi à ta culotte, c'est moi qui pilote !"
+          <p className="text-[12px] text-mut font-medium max-w-xs mx-auto">
+            « Accroche-toi à ta culotte, c'est moi qui pilote ! »
           </p>
         </div>
 
         {/* Auth Card */}
-        <div className="bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/60 relative">
+        <div className="bg-panel border border-line rounded-card p-6 sm:p-7">
           
           {/* Header switch Login / Register */}
           {!isForgotPassword && (
-            <div className="flex items-center p-1 bg-slate-950/80 rounded-2xl border border-slate-800 mb-6">
+            <div className="flex items-center p-1 bg-wbg rounded-ctl border border-line mb-5">
               <button
                 type="button"
                 onClick={() => {
@@ -164,10 +158,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
                   setErrorMsg(null);
                   setSuccessMsg(null);
                 }}
-                className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
+                className={`flex-1 py-2 text-[12px] font-bold rounded-[5px] transition-colors cursor-pointer ${
                   !isRegister
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-950'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-ink text-panel'
+                    : 'text-mut hover:text-ink'
                 }`}
               >
                 Se connecter
@@ -179,10 +173,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
                   setErrorMsg(null);
                   setSuccessMsg(null);
                 }}
-                className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
+                className={`flex-1 py-2 text-[12px] font-bold rounded-[5px] transition-colors cursor-pointer ${
                   isRegister
-                    ? 'bg-purple-600 text-white shadow-md shadow-purple-950'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-ink text-panel'
+                    : 'text-mut hover:text-ink'
                 }`}
               >
                 Créer un compte
@@ -191,10 +185,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
           )}
 
           {isForgotPassword && (
-            <div className="mb-6 flex items-center justify-between pb-3 border-b border-slate-800">
-              <div className="flex items-center space-x-2">
-                <KeyRound className="w-4 h-4 text-purple-400" />
-                <h2 className="text-sm font-bold text-white">Réinitialiser le mot de passe</h2>
+            <div className="mb-5 flex items-center justify-between pb-3 border-b border-line">
+              <div className="flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-ink" strokeWidth={1.9} />
+                <h2 className="text-[14px] font-bold text-ink">Réinitialiser le mot de passe</h2>
               </div>
               <button
                 type="button"
@@ -203,7 +197,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
                   setErrorMsg(null);
                   setSuccessMsg(null);
                 }}
-                className="text-xs text-purple-400 hover:underline cursor-pointer"
+                className="text-[12px] font-semibold text-ink hover:underline cursor-pointer"
               >
                 Retour
               </button>
@@ -212,15 +206,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
 
           {/* Notifications */}
           {errorMsg && (
-            <div className="mb-4 p-3 rounded-2xl bg-rose-950/60 border border-rose-800/80 text-rose-200 text-xs flex items-start gap-2 animate-in fade-in duration-200">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+            <div className="mb-4 p-3 rounded-ctl bg-kobg border border-line text-ko text-[12px] font-semibold flex items-start gap-2 animate-in fade-in duration-200">
+              <AlertCircle className="w-4 h-4 shrink-0 text-ko mt-0.5" strokeWidth={1.9} />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="mb-4 p-3 rounded-2xl bg-emerald-950/60 border border-emerald-800/80 text-emerald-200 text-xs flex items-start gap-2 animate-in fade-in duration-200">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+            <div className="mb-4 p-3 rounded-ctl bg-okbg border border-line text-ok text-[12px] font-semibold flex items-start gap-2 animate-in fade-in duration-200">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-ok mt-0.5" strokeWidth={1.9} />
               <span>{successMsg}</span>
             </div>
           )}
@@ -230,35 +224,35 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
             
             {isRegister && !isForgotPassword && (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-[12px] font-semibold text-ink mb-1.5">
                   Nom complet / Collaborateur
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+                  <User className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                   <input
                     type="text"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="Ex: Nicolas Hubert"
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                    className="w-full pl-9 pr-3 py-2 bg-wbg border border-line rounded-ctl text-[12.5px] text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-[12px] font-semibold text-ink mb-1.5">
                 Adresse Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+                <Mail className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nom@entreprise.com"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                  className="w-full pl-9 pr-3 py-2 bg-wbg border border-line rounded-ctl text-[12.5px] text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
             </div>
@@ -266,7 +260,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
             {!isForgotPassword && (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-medium text-slate-300">
+                  <label className="block text-[12px] font-semibold text-ink">
                     Mot de passe
                   </label>
                   {!isRegister && (
@@ -277,28 +271,28 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
                         setErrorMsg(null);
                         setSuccessMsg(null);
                       }}
-                      className="text-[11px] text-purple-400 hover:text-purple-300 transition-colors cursor-pointer"
+                      className="text-[11px] font-semibold text-mut hover:text-ink hover:underline transition-colors cursor-pointer"
                     >
                       Mot de passe oublié ?
                     </button>
                   )}
                 </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+                  <Lock className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                    className="w-full pl-9 pr-10 py-2 bg-wbg border border-line rounded-ctl text-[12.5px] text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-3 text-slate-500 hover:text-slate-300 cursor-pointer"
+                    className="absolute right-3 top-2.5 text-mut hover:text-ink cursor-pointer"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? <EyeOff className="w-4 h-4" strokeWidth={1.9} /> : <Eye className="w-4 h-4" strokeWidth={1.9} />}
                   </button>
                 </div>
               </div>
@@ -307,10 +301,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-purple-900/40 transition-all flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-2.5 px-4 bg-acc hover:opacity-90 text-accink text-[12.5px] font-bold rounded-ctl transition-opacity flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <RefreshCw className="w-4 h-4 animate-spin" strokeWidth={1.9} />
               ) : (
                 <>
                   <span>
@@ -320,7 +314,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
                       ? 'Créer mon compte sécurisé'
                       : 'Accéder à mon espace Odoo'}
                   </span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.9} />
                 </>
               )}
             </button>
@@ -328,28 +322,28 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
           </form>
 
           {/* Sandbox Demo Quick Access */}
-          <div className="mt-6 pt-4 border-t border-slate-800/80 text-center">
-            <p className="text-[11px] text-slate-400 mb-2">
+          <div className="mt-5 pt-4 border-t border-line text-center">
+            <p className="text-[11.5px] text-mut mb-2">
               Vous souhaitez tester l'application sans identifiant ?
             </p>
             <button
               type="button"
               onClick={handleDemoAccess}
-              className="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white rounded-xl text-xs font-semibold border border-slate-700 transition-colors flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full py-2 px-3 bg-panel hover:bg-hov text-ink rounded-ctl text-[12px] font-semibold border border-line transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+              <Sparkles className="w-4 h-4 text-mut" strokeWidth={1.9} />
               <span>Tester en Mode Sandbox Démonstration</span>
             </button>
           </div>
 
           {/* Security Guarantee Badges */}
-          <div className="mt-6 pt-4 border-t border-slate-800/60 grid grid-cols-2 gap-2 text-[10px] text-slate-400">
-            <div className="flex items-center space-x-1.5 bg-slate-950/40 p-2 rounded-lg border border-slate-800/50">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <div className="mt-5 pt-4 border-t border-line grid grid-cols-2 gap-2 text-[11px] font-medium text-mut">
+            <div className="flex items-center gap-1.5 bg-wbg p-2 rounded-ctl border border-line">
+              <ShieldCheck className="w-4 h-4 text-ok shrink-0" strokeWidth={1.9} />
               <span>Row-Level Security (RLS)</span>
             </div>
-            <div className="flex items-center space-x-1.5 bg-slate-950/40 p-2 rounded-lg border border-slate-800/50">
-              <Server className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+            <div className="flex items-center gap-1.5 bg-wbg p-2 rounded-ctl border border-line">
+              <Server className="w-4 h-4 text-ink shrink-0" strokeWidth={1.9} />
               <span>Exécution XML-RPC Serveur</span>
             </div>
           </div>
@@ -357,7 +351,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onExploreDemo }) => {
         </div>
 
         {/* Footer info */}
-        <p className="text-center text-[11px] text-slate-500 mt-4">
+        <p className="text-center text-[11px] text-mut mt-4">
           Vos identifiants d'API Odoo sont isolés dans la base de données et ne sont jamais stockés en clair dans le localStorage.
         </p>
 

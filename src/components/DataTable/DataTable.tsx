@@ -1,52 +1,46 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Search, 
-  ArrowUpDown, 
-  ArrowUp, 
-  ArrowDown, 
-  Filter, 
-  SlidersHorizontal, 
-  Download, 
-  FileText, 
-  FileSpreadsheet, 
-  Code, 
-  RefreshCw, 
-  CheckSquare, 
-  Square, 
-  ExternalLink, 
-  Eye, 
-  EyeOff, 
-  ChevronLeft, 
-  ChevronRight, 
-  ChevronsLeft, 
-  ChevronsRight, 
-  Plus, 
-  Trash2, 
-  Sparkles,
-  Layers,
+import {
+  Search,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  Filter,
+  SlidersHorizontal,
+  Download,
+  FileText,
+  FileSpreadsheet,
+  Code,
+  RefreshCw,
+  CheckSquare,
+  Eye,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  Plus,
+  Trash2,
   Building,
-  Tag,
   Settings2,
   RotateCcw,
-  Check
+  X
 } from 'lucide-react';
-import { 
-  OdooModelConfig, 
-  OdooFieldDefinition, 
-  TableSortState, 
-  FilterCondition 
+import {
+  OdooModelConfig,
+  OdooFieldDefinition,
+  TableSortState,
+  FilterCondition
 } from '../../types/odoo';
 import { MODEL_FIELD_DEFINITIONS } from '../../data/odooModels';
-import { 
-  formatCurrency, 
-  formatDate, 
-  getMany2OneDisplay, 
-  getSelectionDisplay 
+import {
+  formatCurrency,
+  formatDate,
+  getMany2OneDisplay,
+  getSelectionDisplay
 } from '../../utils/formatters';
-import { 
-  exportToCSV, 
-  exportToExcel, 
-  exportToJSON 
+import {
+  exportToCSV,
+  exportToExcel,
+  exportToJSON
 } from '../../utils/exportUtils';
 import {
   getUserIdentifier,
@@ -74,10 +68,8 @@ interface DataTableProps {
 export const DataTable: React.FC<DataTableProps> = ({
   modelConfig,
   records,
-  totalCount,
   fieldDefs,
   isLoading,
-  onRefresh,
   cacheInfo,
   currentUser,
   isDemo,
@@ -115,12 +107,10 @@ export const DataTable: React.FC<DataTableProps> = ({
     const predefinedMap = (MODEL_FIELD_DEFINITIONS[modelConfig.technicalName] || MODEL_FIELD_DEFINITIONS[modelConfig.id] || {}) as Record<string, OdooFieldDefinition>;
     const map = new Map<string, OdooFieldDefinition>();
 
-    // 1. Predefined model definitions
     Object.entries(predefinedMap).forEach(([k, def]) => {
       map.set(k, def as OdooFieldDefinition);
     });
 
-    // 2. Introspected fields from Odoo
     if (fieldDefs && typeof fieldDefs === 'object') {
       Object.entries(fieldDefs).forEach(([k, def]) => {
         if (!map.has(k)) {
@@ -132,7 +122,6 @@ export const DataTable: React.FC<DataTableProps> = ({
       });
     }
 
-    // 3. Default fields if any is not yet in map
     (modelConfig.defaultFields || []).forEach(k => {
       if (!map.has(k)) {
         map.set(k, { name: k, string: k, type: 'char' });
@@ -173,7 +162,6 @@ export const DataTable: React.FC<DataTableProps> = ({
     setCustomFilters([]);
   }, [modelConfig.id, modelConfig.technicalName, userIdentifier]);
 
-  // Column update handler with automatic per-user + per-model persistence
   const handleUpdateColumns = (newCols: string[]) => {
     if (!newCols || newCols.length === 0) return;
     setVisibleColumns(newCols);
@@ -183,7 +171,6 @@ export const DataTable: React.FC<DataTableProps> = ({
     }
   };
 
-  // Reset columns handler back to default fields
   const handleResetColumns = () => {
     const defaultCols = modelConfig.defaultFields && modelConfig.defaultFields.length > 0
       ? modelConfig.defaultFields
@@ -232,7 +219,6 @@ export const DataTable: React.FC<DataTableProps> = ({
   const processedRecords = useMemo(() => {
     let list = [...records];
 
-    // 1. Text Search across all visible columns
     if (searchTerm.trim()) {
       const q = searchTerm.toLowerCase().trim();
       list = list.filter(row => {
@@ -247,7 +233,6 @@ export const DataTable: React.FC<DataTableProps> = ({
       });
     }
 
-    // 2. Quick Filter
     if (selectedQuickFilter !== 'all') {
       const [field, expected] = selectedQuickFilter.split(':');
       if (field && expected) {
@@ -259,7 +244,6 @@ export const DataTable: React.FC<DataTableProps> = ({
       }
     }
 
-    // 3. Custom Domain Filter Clauses
     if (customFilters.length > 0) {
       list = list.filter(row => {
         return customFilters.every(f => {
@@ -276,7 +260,6 @@ export const DataTable: React.FC<DataTableProps> = ({
       });
     }
 
-    // 4. Sorting
     if (sortState.field) {
       list.sort((a, b) => {
         let valA = a[sortState.field];
@@ -298,14 +281,12 @@ export const DataTable: React.FC<DataTableProps> = ({
     return list;
   }, [records, searchTerm, selectedQuickFilter, customFilters, sortState, visibleColumns]);
 
-  // Paginated View Slice
   const totalPages = Math.ceil(processedRecords.length / pageSize) || 1;
   const paginatedRecords = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return processedRecords.slice(start, start + pageSize);
   }, [processedRecords, currentPage, pageSize]);
 
-  // Sorting Handler
   const handleSort = (field: string) => {
     setSortState(prev => {
       if (prev.field === field) {
@@ -315,7 +296,6 @@ export const DataTable: React.FC<DataTableProps> = ({
     });
   };
 
-  // Selection handlers
   const handleSelectAllOnPage = () => {
     const pageIds = paginatedRecords.map(r => r.id);
     const allSelected = pageIds.every(id => selectedRowIds.includes(id));
@@ -328,12 +308,11 @@ export const DataTable: React.FC<DataTableProps> = ({
 
   const handleToggleSelectRow = (id: number, e: React.MouseEvent) => {
     e.stopPropagation();
-    setSelectedRowIds(prev => 
+    setSelectedRowIds(prev =>
       prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
     );
   };
 
-  // Export handlers
   const handleExport = (format: 'csv' | 'excel' | 'json') => {
     const dataToExport = selectedRowIds.length > 0
       ? processedRecords.filter(r => selectedRowIds.includes(r.id))
@@ -351,7 +330,6 @@ export const DataTable: React.FC<DataTableProps> = ({
     setShowExportMenu(false);
   };
 
-  // Add Custom Filter
   const handleAddCustomFilter = () => {
     const firstField = visibleColumns[0] || 'name';
     setCustomFilters(prev => [
@@ -375,17 +353,17 @@ export const DataTable: React.FC<DataTableProps> = ({
     const fieldType = fieldDef?.type || 'char';
 
     if (val === null || val === undefined || val === '') {
-      return <span className="text-slate-300 dark:text-slate-700">—</span>;
+      return <span className="text-mut">—</span>;
     }
 
     // 1. Many2One field: [ID] Display Name
     if (Array.isArray(val) && val.length >= 2) {
       const { id, name } = getMany2OneDisplay(val);
       return (
-        <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200/80 dark:border-purple-800/80 text-xs">
-          <Building className="w-3 h-3 text-purple-400 shrink-0" />
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] bg-wbg border border-line text-ink text-[11.5px] font-medium">
+          <Building className="w-3.5 h-3.5 text-mut shrink-0" strokeWidth={1.9} />
           <span className="truncate max-w-[200px]" title={name}>{name}</span>
-          <span className="text-[10px] text-purple-400 font-mono">#{id}</span>
+          <span className="text-[10.5px] text-mut">#{id}</span>
         </span>
       );
     }
@@ -396,19 +374,17 @@ export const DataTable: React.FC<DataTableProps> = ({
       const label = badgeConfig?.label || getSelectionDisplay(val, fieldDef);
       const variant = badgeConfig?.variant || 'default';
 
-      const variantClasses = {
-        success: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
-        warning: 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border-amber-200 dark:border-amber-800',
-        danger: 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border-rose-200 dark:border-rose-800',
-        info: 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border-blue-200 dark:border-blue-800',
-        purple: 'bg-purple-50 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300 border-purple-200 dark:border-purple-800',
-        default: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-      }[variant];
+      const statusStyle =
+        variant === 'success'
+          ? { box: 'bg-okbg text-ok', dot: 'bg-ok' }
+          : variant === 'danger'
+          ? { box: 'bg-kobg text-ko', dot: 'bg-ko' }
+          : { box: 'bg-wbg text-mut', dot: 'bg-mut' };
 
       return (
-        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${variantClasses}`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-current mr-1.5 opacity-70"></span>
-          {label}
+        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold ${statusStyle.box}`}>
+          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusStyle.dot}`} />
+          <span>{label}</span>
         </span>
       );
     }
@@ -417,7 +393,7 @@ export const DataTable: React.FC<DataTableProps> = ({
     if (fieldType === 'monetary' || colKey.includes('amount') || colKey.includes('price') || colKey.includes('credit')) {
       const num = Number(val);
       return (
-        <span className="font-mono font-medium text-slate-900 dark:text-slate-100 tabular-nums">
+        <span className="font-bold text-ink">
           {formatCurrency(num)}
         </span>
       );
@@ -426,7 +402,7 @@ export const DataTable: React.FC<DataTableProps> = ({
     // 4. Dates
     if (fieldType === 'date' || fieldType === 'datetime' || colKey.includes('date')) {
       return (
-        <span className="text-slate-600 dark:text-slate-400 whitespace-nowrap text-xs">
+        <span className="text-mut whitespace-nowrap text-[12px] font-medium">
           {formatDate(String(val), fieldType === 'datetime')}
         </span>
       );
@@ -435,35 +411,38 @@ export const DataTable: React.FC<DataTableProps> = ({
     // 5. Booleans
     if (typeof val === 'boolean' || fieldType === 'boolean') {
       return val ? (
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-          OUI
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-okbg text-ok">
+          <span className="w-1.5 h-1.5 rounded-full bg-ok" />
+          <span>OUI</span>
         </span>
       ) : (
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-          NON
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut">
+          <span className="w-1.5 h-1.5 rounded-full bg-mut" />
+          <span>NON</span>
         </span>
       );
     }
 
-    // Default char
+    // Default char (highlight primary reference column in bold)
+    const isPrimaryRef = colKey === 'name' || colKey === 'display_name';
     return (
-      <span className="text-slate-900 dark:text-slate-100 text-xs break-words" title={String(val)}>
+      <span className={`text-[12.5px] break-words ${isPrimaryRef ? 'font-bold text-ink' : 'text-ink'}`} title={String(val)}>
         {String(val)}
       </span>
     );
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
-      
+    <div className="bg-panel rounded-card border border-line overflow-hidden flex flex-col">
+
       {/* Top Action Toolbar */}
-      <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-        
+      <div className="px-[18px] py-3.5 border-b border-line flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+
         {/* Left: Search input + Quick Filters */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 min-w-0">
           {/* Search bar */}
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+          <div className="relative flex-1 max-w-sm min-w-[220px]">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-mut pointer-events-none" strokeWidth={1.9} />
             <input
               id="datatable-search-input"
               type="text"
@@ -473,31 +452,34 @@ export const DataTable: React.FC<DataTableProps> = ({
                 setCurrentPage(1);
               }}
               placeholder={`Rechercher dans ${modelConfig.name.toLowerCase()}...`}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full h-[34px] pl-9 pr-8 text-[12.5px] font-medium rounded-ctl border border-line bg-app text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
             />
             {searchTerm && (
               <button
+                type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-2.5 text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-mut hover:text-ink cursor-pointer"
+                aria-label="Effacer"
               >
-                ✕
+                <X className="w-3.5 h-3.5" strokeWidth={1.9} />
               </button>
             )}
           </div>
 
-          {/* Quick Filter chips */}
-          <div className="flex items-center space-x-1 overflow-x-auto no-scrollbar py-1">
+          {/* Quick Filter Segmented Control */}
+          <div className="inline-flex items-center p-0.5 bg-wbg border border-line rounded-ctl overflow-x-auto no-scrollbar shrink-0">
             {quickFilters.map((qf) => (
               <button
                 key={qf.id}
+                type="button"
                 onClick={() => {
                   setSelectedQuickFilter(qf.id);
                   setCurrentPage(1);
                 }}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-[5px] text-[11.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   selectedQuickFilter === qf.id
-                    ? 'bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-ink text-panel'
+                    : 'text-mut hover:text-ink'
                 }`}
               >
                 {qf.label}
@@ -506,23 +488,24 @@ export const DataTable: React.FC<DataTableProps> = ({
           </div>
         </div>
 
-        {/* Right Tools: Filter Drawer, Column Selector, Export, Refresh */}
-        <div className="flex items-center space-x-2 shrink-0">
-          
+        {/* Right Tools: Filter Drawer, Column Selector, Export */}
+        <div className="flex items-center gap-2 shrink-0">
+
           {/* Custom Filter Drawer Trigger */}
           <button
             id="filter-drawer-btn"
+            type="button"
             onClick={() => setShowFilterDrawer(!showFilterDrawer)}
-            className={`px-3 py-2 rounded-xl text-xs font-medium border flex items-center space-x-1.5 transition-colors cursor-pointer ${
+            className={`h-[34px] px-3 rounded-ctl text-[12px] font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer ${
               customFilters.length > 0 || showFilterDrawer
-                ? 'bg-purple-50 dark:bg-purple-950/60 border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300'
-                : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-hov border-ink text-ink'
+                : 'bg-panel border-line text-ink hover:bg-hov'
             }`}
           >
-            <Filter className="w-3.5 h-3.5" />
+            <Filter className="w-4 h-4 text-mut" strokeWidth={1.9} />
             <span>Filtres</span>
             {customFilters.length > 0 && (
-              <span className="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] flex items-center justify-center font-bold">
+              <span className="px-1.5 py-0.5 rounded-[4px] bg-acc text-accink text-[10.5px] font-bold leading-none">
                 {customFilters.length}
               </span>
             )}
@@ -532,48 +515,50 @@ export const DataTable: React.FC<DataTableProps> = ({
           <div className="relative">
             <button
               id="column-manager-btn"
+              type="button"
               onClick={() => setShowColumnManager(!showColumnManager)}
-              className={`px-3 py-2 rounded-xl text-xs font-medium border flex items-center space-x-1.5 transition-colors cursor-pointer ${
+              className={`h-[34px] px-3 rounded-ctl text-[12px] font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer ${
                 isModelCustomized
-                  ? 'bg-purple-50 dark:bg-purple-950/60 border-purple-300 dark:border-purple-800 text-purple-700 dark:text-purple-300 font-semibold'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  ? 'bg-hov border-ink text-ink'
+                  : 'bg-panel border-line text-ink hover:bg-hov'
               }`}
               title="Personnaliser et afficher/masquer les colonnes"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <SlidersHorizontal className="w-4 h-4 text-mut" strokeWidth={1.9} />
               <span>Colonnes ({visibleColumns.length})</span>
               {isModelCustomized && (
-                <span className="w-2 h-2 rounded-full bg-purple-600 animate-pulse" title="Configuration personnalisée active" />
+                <span className="w-1.5 h-1.5 rounded-full bg-ok" title="Configuration personnalisée active" />
               )}
             </button>
 
             {/* Column Manager Dropdown Menu */}
             {showColumnManager && (
               <>
-                <div 
-                  className="fixed inset-0 z-30" 
-                  onClick={() => setShowColumnManager(false)} 
+                <div
+                  className="fixed inset-0 z-30"
+                  onClick={() => setShowColumnManager(false)}
                 />
-                <div className="absolute right-0 mt-2 w-72 bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-3 z-40 space-y-2.5 animate-in fade-in zoom-in-95">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                <div className="absolute right-0 mt-2 w-72 bg-panel rounded-card border border-line p-3 z-40 space-y-2.5">
+                  <div className="flex items-center justify-between pb-2 border-b border-line">
                     <div>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <span className="text-[12.5px] font-bold text-ink flex items-center gap-1.5">
                         <span>Colonnes</span>
-                        <span className="text-[11px] font-mono text-purple-600 dark:text-purple-400">
+                        <span className="text-[11px] font-semibold text-mut">
                           ({visibleColumns.length}/{allAvailableFields.length})
                         </span>
                       </span>
-                      <p className="text-[10px] text-slate-400 truncate max-w-[170px]" title={`Profil : ${userIdentifier}`}>
+                      <p className="text-[10.5px] text-mut truncate max-w-[170px]" title={`Profil : ${userIdentifier}`}>
                         Profil : {userIdentifier}
                       </p>
                     </div>
-                    
+
                     <button
+                      type="button"
                       onClick={handleResetColumns}
-                      className="text-[10px] text-purple-600 dark:text-purple-400 hover:underline flex items-center space-x-1 cursor-pointer font-medium"
+                      className="text-[11px] text-ink hover:underline flex items-center gap-1 cursor-pointer font-semibold"
                       title="Restaurer les colonnes par défaut du modèle"
                     >
-                      <RotateCcw className="w-3 h-3" />
+                      <RotateCcw className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
                       <span>Défaut</span>
                     </button>
                   </div>
@@ -586,13 +571,13 @@ export const DataTable: React.FC<DataTableProps> = ({
                       return (
                         <label
                           key={key}
-                          className={`flex items-center justify-between px-2 py-1.5 rounded-lg text-xs cursor-pointer select-none transition-colors ${
+                          className={`flex items-center justify-between px-2 py-1.5 rounded-ctl text-[12px] cursor-pointer select-none transition-colors ${
                             isChecked
-                              ? 'bg-purple-50/70 dark:bg-purple-950/40 text-purple-950 dark:text-purple-200'
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-300'
+                              ? 'bg-hov text-ink'
+                              : 'hover:bg-hov text-mut hover:text-ink'
                           }`}
                         >
-                          <div className="flex items-center space-x-2 min-w-0 flex-1">
+                          <div className="flex items-center gap-2 min-w-0 flex-1">
                             <input
                               type="checkbox"
                               checked={isChecked}
@@ -605,11 +590,11 @@ export const DataTable: React.FC<DataTableProps> = ({
                                   handleUpdateColumns([...visibleColumns, key]);
                                 }
                               }}
-                              className="rounded text-purple-600 focus:ring-purple-500 cursor-pointer shrink-0"
+                              className="rounded-[4px] accent-ink cursor-pointer shrink-0"
                             />
                             <span className="truncate font-medium">{label}</span>
                           </div>
-                          <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0 ml-1.5">
+                          <span className="text-[10.5px] font-medium text-mut shrink-0 ml-1.5">
                             {def?.type || 'char'}
                           </span>
                         </label>
@@ -618,62 +603,72 @@ export const DataTable: React.FC<DataTableProps> = ({
                   </div>
 
                   {/* Open advanced modal button */}
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div className="pt-2 border-t border-line">
                     <button
+                      type="button"
                       onClick={() => {
                         setShowColumnManager(false);
                         setIsCustomizerModalOpen(true);
                       }}
-                      className="w-full py-1.5 px-3 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-100 dark:hover:bg-purple-900/60 text-purple-700 dark:text-purple-300 text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer border border-purple-200/80 dark:border-purple-800/80"
+                      className="w-full py-1.5 px-3 rounded-ctl bg-wbg hover:bg-hov text-ink text-[12px] font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-line"
                     >
-                      <Settings2 className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                      <Settings2 className="w-4 h-4 text-mut" strokeWidth={1.9} />
                       <span>Configurateur Avancé & Réorganisation...</span>
                     </button>
                   </div>
-
                 </div>
               </>
             )}
           </div>
 
-          {/* Export Menu */}
+          {/* Export Primary Button & Dropdown */}
           <div className="relative">
             <button
               id="export-dropdown-btn"
+              type="button"
               onClick={() => setShowExportMenu(!showExportMenu)}
-              className="px-3 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white flex items-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+              className="h-[34px] px-3.5 rounded-ctl text-[12.5px] font-bold bg-acc text-accink hover:opacity-90 flex items-center gap-1.5 transition-opacity cursor-pointer"
             >
-              <Download className="w-3.5 h-3.5" />
+              <Download className="w-4 h-4" strokeWidth={1.9} />
               <span>Exporter</span>
             </button>
 
             {showExportMenu && (
-              <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 py-1.5 z-40 animate-in fade-in zoom-in-95">
-                <div className="px-3 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                  Format d'export
+              <>
+                <div
+                  className="fixed inset-0 z-30"
+                  onClick={() => setShowExportMenu(false)}
+                />
+                <div className="absolute right-0 mt-2 w-52 bg-panel rounded-card border border-line py-1.5 z-40">
+                  <div className="px-3 py-1 text-[10px] font-bold text-mut uppercase tracking-[0.08em]">
+                    Format d&apos;export
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleExport('excel')}
+                    className="w-full px-3 py-2 text-left text-[12px] font-medium text-ink hover:bg-hov flex items-center gap-2 cursor-pointer"
+                  >
+                    <FileSpreadsheet className="w-4 h-4 text-mut" strokeWidth={1.9} />
+                    <span>Excel (.xlsx)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleExport('csv')}
+                    className="w-full px-3 py-2 text-left text-[12px] font-medium text-ink hover:bg-hov flex items-center gap-2 cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4 text-mut" strokeWidth={1.9} />
+                    <span>CSV (Virgule / Point-virgule)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleExport('json')}
+                    className="w-full px-3 py-2 text-left text-[12px] font-medium text-ink hover:bg-hov flex items-center gap-2 cursor-pointer"
+                  >
+                    <Code className="w-4 h-4 text-mut" strokeWidth={1.9} />
+                    <span>JSON Structuré</span>
+                  </button>
                 </div>
-                <button
-                  onClick={() => handleExport('excel')}
-                  className="w-full px-3 py-2 text-left text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center space-x-2 cursor-pointer"
-                >
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-                  <span>Excel (.xlsx)</span>
-                </button>
-                <button
-                  onClick={() => handleExport('csv')}
-                  className="w-full px-3 py-2 text-left text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center space-x-2 cursor-pointer"
-                >
-                  <FileText className="w-4 h-4 text-blue-600" />
-                  <span>CSV (Virgule / Point-virgule)</span>
-                </button>
-                <button
-                  onClick={() => handleExport('json')}
-                  className="w-full px-3 py-2 text-left text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center space-x-2 cursor-pointer"
-                >
-                  <Code className="w-4 h-4 text-purple-600" />
-                  <span>JSON Structuré</span>
-                </button>
-              </div>
+              </>
             )}
           </div>
 
@@ -682,70 +677,69 @@ export const DataTable: React.FC<DataTableProps> = ({
 
       {/* Advanced Custom Filter Drawer */}
       {showFilterDrawer && (
-        <div className="p-4 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 space-y-3 animate-in slide-in-from-top-2">
+        <div className="px-[18px] py-3.5 bg-hov border-b border-line space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center space-x-1.5">
-              <Filter className="w-3.5 h-3.5 text-purple-600" />
+            <span className="text-[12.5px] font-bold text-ink flex items-center gap-1.5">
+              <Filter className="w-4 h-4 text-mut" strokeWidth={1.9} />
               <span>Constructeur de Filtres Personnalisés (Domaine Odoo)</span>
             </span>
             <button
+              type="button"
               onClick={handleAddCustomFilter}
-              className="text-xs text-purple-600 dark:text-purple-400 font-semibold hover:underline flex items-center space-x-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-ctl bg-panel border border-line hover:bg-wbg text-[12px] font-semibold text-ink flex items-center gap-1 cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5" strokeWidth={1.9} />
               <span>Ajouter une condition</span>
             </button>
           </div>
 
           {customFilters.length === 0 ? (
-            <div className="text-xs text-slate-500 dark:text-slate-400 italic">
-              Aucune condition personnalisée active. Cliquez sur "Ajouter une condition" pour filtrer par montant, date ou client.
+            <div className="text-[12px] text-mut">
+              Aucune condition personnalisée active. Cliquez sur &quot;Ajouter une condition&quot; pour filtrer par montant, date ou client.
             </div>
           ) : (
             <div className="space-y-2">
               {customFilters.map(filter => (
-                <div key={filter.id} className="flex items-center space-x-2 bg-white dark:bg-slate-900 p-2 rounded-xl border border-slate-200 dark:border-slate-800">
-                  {/* Field Selector */}
+                <div key={filter.id} className="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-panel p-2 rounded-ctl border border-line">
                   <select
                     value={filter.field}
                     onChange={(e) => handleUpdateCustomFilter(filter.id, { field: e.target.value })}
-                    className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-2 py-1.5 text-slate-800 dark:text-slate-200 focus:ring-purple-500"
+                    className="h-[30px] text-[12px] rounded-ctl border border-line bg-app px-2 text-ink focus:outline-none focus:border-ink"
                   >
                     {allFieldKeys.map(k => (
-                      <option key={k} value={k} className="dark:bg-slate-800">
+                      <option key={k} value={k}>
                         {fieldDefs[k]?.string || k}
                       </option>
                     ))}
                   </select>
 
-                  {/* Operator */}
                   <select
                     value={filter.operator}
                     onChange={(e) => handleUpdateCustomFilter(filter.id, { operator: e.target.value as any })}
-                    className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-2 py-1.5 text-slate-800 dark:text-slate-200 focus:ring-purple-500 font-mono"
+                    className="h-[30px] text-[12px] rounded-ctl border border-line bg-app px-2 text-ink focus:outline-none focus:border-ink"
                   >
-                    <option value="ilike" className="dark:bg-slate-800">contient (ilike)</option>
-                    <option value="=" className="dark:bg-slate-800">égal à (=)</option>
-                    <option value="!=" className="dark:bg-slate-800">différent de (!=)</option>
-                    <option value=">" className="dark:bg-slate-800">supérieur à (&gt;)</option>
-                    <option value="<" className="dark:bg-slate-800">inférieur à (&lt;)</option>
+                    <option value="ilike">contient (ilike)</option>
+                    <option value="=">égal à (=)</option>
+                    <option value="!=">différent de (!=)</option>
+                    <option value=">">supérieur à (&gt;)</option>
+                    <option value="<">inférieur à (&lt;)</option>
                   </select>
 
-                  {/* Value */}
                   <input
                     type="text"
                     value={filter.value}
                     onChange={(e) => handleUpdateCustomFilter(filter.id, { value: e.target.value })}
                     placeholder="Valeur recherchée..."
-                    className="flex-1 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-transparent px-3 py-1.5 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="flex-1 h-[30px] text-[12px] rounded-ctl border border-line bg-app px-2.5 text-ink placeholder:text-mut focus:outline-none focus:border-ink"
                   />
 
-                  {/* Delete Button */}
                   <button
+                    type="button"
                     onClick={() => handleRemoveCustomFilter(filter.id)}
-                    className="p-1.5 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+                    className="w-[30px] h-[30px] flex items-center justify-center rounded-ctl text-mut hover:text-ko hover:bg-kobg transition-colors cursor-pointer"
+                    aria-label="Supprimer la condition"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4" strokeWidth={1.9} />
                   </button>
                 </div>
               ))}
@@ -754,24 +748,26 @@ export const DataTable: React.FC<DataTableProps> = ({
         </div>
       )}
 
-      {/* Floating Selection Bar */}
+      {/* Selection Bar */}
       {selectedRowIds.length > 0 && (
-        <div className="bg-purple-600 text-white px-4 py-2 flex items-center justify-between text-xs font-semibold animate-in slide-in-from-top-1">
-          <div className="flex items-center space-x-2">
-            <CheckSquare className="w-4 h-4" />
+        <div className="bg-ink text-panel px-[18px] py-2 flex items-center justify-between text-[12px] font-semibold">
+          <div className="flex items-center gap-2">
+            <CheckSquare className="w-4 h-4" strokeWidth={1.9} />
             <span>{selectedRowIds.length} ligne(s) sélectionnée(s)</span>
           </div>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => handleExport('excel')}
-              className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white text-xs cursor-pointer flex items-center space-x-1"
+              className="px-2.5 py-1 rounded-ctl bg-acc text-accink text-[11.5px] font-bold cursor-pointer flex items-center gap-1.5"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <FileSpreadsheet className="w-3.5 h-3.5" strokeWidth={1.9} />
               <span>Exporter la sélection (.xlsx)</span>
             </button>
             <button
+              type="button"
               onClick={() => setSelectedRowIds([])}
-              className="text-white/80 hover:text-white underline cursor-pointer ml-2"
+              className="opacity-80 hover:opacity-100 underline cursor-pointer ml-2"
             >
               Désélectionner tout
             </button>
@@ -783,10 +779,10 @@ export const DataTable: React.FC<DataTableProps> = ({
       <div className="overflow-x-auto min-h-[350px]">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
-              
+            <tr className="bg-hov border-b border-line text-[10.5px] font-bold text-mut uppercase tracking-[0.06em]">
+
               {/* Checkbox Column */}
-              <th className="p-3 w-10 text-center">
+              <th className="px-[18px] py-2.5 w-10 text-center">
                 <input
                   type="checkbox"
                   checked={
@@ -794,7 +790,7 @@ export const DataTable: React.FC<DataTableProps> = ({
                     paginatedRecords.every(r => selectedRowIds.includes(r.id))
                   }
                   onChange={handleSelectAllOnPage}
-                  className="rounded text-purple-600 focus:ring-purple-500 cursor-pointer"
+                  className="rounded-[4px] accent-ink cursor-pointer"
                 />
               </th>
 
@@ -809,20 +805,20 @@ export const DataTable: React.FC<DataTableProps> = ({
                   <th
                     key={colKey}
                     onClick={() => handleSort(colKey)}
-                    className={`p-3 whitespace-nowrap cursor-pointer select-none hover:text-purple-600 transition-colors ${
+                    className={`px-[18px] py-2.5 whitespace-nowrap cursor-pointer select-none hover:text-ink transition-colors ${
                       isRightAligned ? 'text-right' : 'text-left'
                     }`}
                   >
-                    <div className={`inline-flex items-center space-x-1 ${isRightAligned ? 'justify-end' : 'justify-start'}`}>
+                    <div className={`inline-flex items-center gap-1 ${isRightAligned ? 'justify-end' : 'justify-start'}`}>
                       <span>{label}</span>
                       {isSorted ? (
                         sortState.direction === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-purple-600" />
+                          <ArrowUp className="w-3.5 h-3.5 text-ink" strokeWidth={1.9} />
                         ) : (
-                          <ArrowDown className="w-3.5 h-3.5 text-purple-600" />
+                          <ArrowDown className="w-3.5 h-3.5 text-ink" strokeWidth={1.9} />
                         )
                       ) : (
-                        <ArrowUpDown className="w-3 h-3 text-slate-300 opacity-50 group-hover:opacity-100" />
+                        <ArrowUpDown className="w-3 h-3 text-mut opacity-50" strokeWidth={1.9} />
                       )}
                     </div>
                   </th>
@@ -830,30 +826,30 @@ export const DataTable: React.FC<DataTableProps> = ({
               })}
 
               {/* Actions Column */}
-              <th className="p-3 w-12 text-center">
+              <th className="px-[18px] py-2.5 w-12 text-center">
                 <span className="sr-only">Actions</span>
               </th>
 
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs">
+          <tbody className="divide-y divide-line text-[12.5px]">
             {isLoading ? (
               <tr>
-                <td colSpan={visibleColumns.length + 2} className="p-12 text-center text-slate-500">
-                  <div className="flex flex-col items-center justify-center space-y-2">
-                    <RefreshCw className="w-6 h-6 text-purple-600 animate-spin" />
-                    <span className="text-xs font-medium">Chargement des données Odoo en cours...</span>
+                <td colSpan={visibleColumns.length + 2} className="p-12 text-center text-mut">
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    <RefreshCw className="w-5 h-5 text-ink animate-spin" strokeWidth={1.9} />
+                    <span className="text-[12px] font-medium">Chargement des données Odoo en cours...</span>
                   </div>
                 </td>
               </tr>
             ) : paginatedRecords.length === 0 ? (
               <tr>
-                <td colSpan={visibleColumns.length + 2} className="p-12 text-center text-slate-500">
-                  <div className="flex flex-col items-center justify-center space-y-2">
-                    <SlidersHorizontal className="w-8 h-8 text-slate-300 dark:text-slate-700" />
-                    <p className="font-semibold text-slate-700 dark:text-slate-300">Aucun enregistrement trouvé</p>
-                    <p className="text-xs text-slate-400">
+                <td colSpan={visibleColumns.length + 2} className="p-12 text-center text-mut">
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    <SlidersHorizontal className="w-6 h-6 text-mut" strokeWidth={1.9} />
+                    <p className="font-bold text-ink">Aucun enregistrement trouvé</p>
+                    <p className="text-[12px] text-mut">
                       Essayez de modifier votre recherche ou vos filtres.
                     </p>
                   </div>
@@ -867,21 +863,19 @@ export const DataTable: React.FC<DataTableProps> = ({
                     key={row.id || idx}
                     onClick={() => setInspectingRecord(row)}
                     className={`group transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'bg-purple-50/70 dark:bg-purple-950/40 hover:bg-purple-100/70 dark:hover:bg-purple-900/40'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                      isSelected ? 'bg-hov' : 'hover:bg-hov'
                     }`}
                   >
                     {/* Checkbox */}
-                    <td 
-                      className="p-3 text-center" 
+                    <td
+                      className="px-[18px] py-[11px] text-center"
                       onClick={(e) => handleToggleSelectRow(row.id, e)}
                     >
                       <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => {}}
-                        className="rounded text-purple-600 focus:ring-purple-500 cursor-pointer"
+                        className="rounded-[4px] accent-ink cursor-pointer"
                       />
                     </td>
 
@@ -893,7 +887,7 @@ export const DataTable: React.FC<DataTableProps> = ({
                       return (
                         <td
                           key={colKey}
-                          className={`p-3 ${isRightAligned ? 'text-right' : 'text-left'}`}
+                          className={`px-[18px] py-[11px] ${isRightAligned ? 'text-right' : 'text-left'}`}
                         >
                           {renderCellContent(row, colKey)}
                         </td>
@@ -901,16 +895,17 @@ export const DataTable: React.FC<DataTableProps> = ({
                     })}
 
                     {/* Inspection Eye Icon */}
-                    <td className="p-3 text-center">
+                    <td className="px-[18px] py-[11px] text-center">
                       <button
+                        type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           setInspectingRecord(row);
                         }}
-                        className="p-1 rounded-lg text-slate-400 group-hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950 transition-colors cursor-pointer"
+                        className="w-7 h-7 inline-flex items-center justify-center rounded-ctl text-mut group-hover:text-ink hover:bg-wbg transition-colors cursor-pointer"
                         title="Voir le détail de l'enregistrement"
                       >
-                        <Eye className="w-4 h-4" />
+                        <Eye className="w-4 h-4" strokeWidth={1.9} />
                       </button>
                     </td>
                   </tr>
@@ -922,35 +917,35 @@ export const DataTable: React.FC<DataTableProps> = ({
       </div>
 
       {/* Pagination Footer */}
-      <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400 bg-slate-50/50 dark:bg-slate-900/50">
-        
+      <div className="px-[18px] py-3 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-mut bg-hov">
+
         {/* Left: Records info */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-2">
           <span>
-            Affichage de <strong>{processedRecords.length > 0 ? (currentPage - 1) * pageSize + 1 : 0}</strong> à{' '}
-            <strong>{Math.min(currentPage * pageSize, processedRecords.length)}</strong> sur{' '}
-            <strong>{processedRecords.length}</strong> résultats filtrés
+            Affichage de <strong className="text-ink">{processedRecords.length > 0 ? (currentPage - 1) * pageSize + 1 : 0}</strong> à{' '}
+            <strong className="text-ink">{Math.min(currentPage * pageSize, processedRecords.length)}</strong> sur{' '}
+            <strong className="text-ink">{processedRecords.length}</strong> résultats filtrés
           </span>
           {cacheInfo?.fromCache && (
-            <span className="px-2 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
+            <span className="px-2 py-0.5 rounded-[4px] text-[10.5px] font-bold bg-wbg text-mut border border-line">
               Cache Odoo
             </span>
           )}
         </div>
 
         {/* Right: Page controls & Page size */}
-        <div className="flex items-center space-x-3">
-          
+        <div className="flex items-center gap-3">
+
           {/* Page size selector */}
-          <div className="flex items-center space-x-1.5">
-            <span className="text-[11px]">Par page :</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11.5px] font-medium">Par page :</span>
             <select
               value={pageSize}
               onChange={(e) => {
                 setPageSize(Number(e.target.value));
                 setCurrentPage(1);
               }}
-              className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2 py-1 text-slate-800 dark:text-slate-200 focus:ring-purple-500 cursor-pointer"
+              className="h-[28px] text-[12px] font-semibold rounded-ctl border border-line bg-panel px-2 text-ink focus:outline-none focus:border-ink cursor-pointer"
             >
               <option value={10}>10</option>
               <option value={20}>20</option>
@@ -960,43 +955,47 @@ export const DataTable: React.FC<DataTableProps> = ({
           </div>
 
           {/* Navigation buttons */}
-          <div className="flex items-center space-x-1">
+          <div className="flex items-center gap-1">
             <button
+              type="button"
               onClick={() => setCurrentPage(1)}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-ctl border border-line bg-panel text-ink disabled:opacity-40 hover:bg-wbg transition-colors cursor-pointer"
               title="Première page"
             >
-              <ChevronsLeft className="w-3.5 h-3.5" />
+              <ChevronsLeft className="w-3.5 h-3.5" strokeWidth={1.9} />
             </button>
             <button
+              type="button"
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-ctl border border-line bg-panel text-ink disabled:opacity-40 hover:bg-wbg transition-colors cursor-pointer"
               title="Page précédente"
             >
-              <ChevronLeft className="w-3.5 h-3.5" />
+              <ChevronLeft className="w-3.5 h-3.5" strokeWidth={1.9} />
             </button>
 
-            <span className="px-2 font-medium">
+            <span className="px-2 font-semibold text-ink">
               {currentPage} / {totalPages}
             </span>
 
             <button
+              type="button"
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-ctl border border-line bg-panel text-ink disabled:opacity-40 hover:bg-wbg transition-colors cursor-pointer"
               title="Page suivante"
             >
-              <ChevronRight className="w-3.5 h-3.5" />
+              <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.9} />
             </button>
             <button
+              type="button"
               onClick={() => setCurrentPage(totalPages)}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-ctl border border-line bg-panel text-ink disabled:opacity-40 hover:bg-wbg transition-colors cursor-pointer"
               title="Dernière page"
             >
-              <ChevronsRight className="w-3.5 h-3.5" />
+              <ChevronsRight className="w-3.5 h-3.5" strokeWidth={1.9} />
             </button>
           </div>
 

@@ -44,12 +44,6 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
   const isBadgeuseGreater = diffBadgeuseOdoo > 0.05;
   const isOdooGreater = odooHours > totalBadgeuseHours && Math.abs(diffBadgeuseOdoo) > 0.05;
 
-  // Status determined by User Rules:
-  // - Badgeuse > Odoo: Correct (VERT)
-  // - Odoo = Badgeuse:
-  //     * Orange si 30 min table activé ou indépendant
-  //     * Vert si la personne ne prend pas de temps de table
-  // - Odoo > Badgeuse: Pas correct (ROUGE)
   let ruleStatus: 'green' | 'orange' | 'red' | 'neutral' = 'neutral';
   let ruleBadgeText = 'Neutre';
   let ruleExplanation = 'Aucune heure enregistrée.';
@@ -91,27 +85,27 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-in fade-in duration-150" onClick={onClose}>
       <div 
-        className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl w-full max-w-2xl overflow-hidden shadow-xl flex flex-col max-h-[90vh]"
+        className="bg-panel border border-line rounded-card w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] text-ink"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
-              <User className="w-4 h-4" />
+        <div className="flex items-center justify-between px-[18px] py-3.5 border-b border-line bg-hov">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <User className="w-4 h-4" strokeWidth={1.9} />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-[14px] font-bold text-ink flex items-center gap-2 flex-wrap">
                 <span>{employeeName}</span>
-                <span className="text-xs font-normal text-slate-300 dark:text-slate-600">·</span>
-                <span className="text-xs font-normal text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5" />
+                <span className="text-mut">·</span>
+                <span className="text-[12px] font-semibold text-mut flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5" strokeWidth={1.9} />
                   {dateLabel || dateStr}
                 </span>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-[11.5px] text-mut mt-0.5">
                 Inspection comparative des heures imputées Odoo vs relevé de badgeuse
               </p>
             </div>
@@ -119,75 +113,75 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-ctl text-mut hover:text-ink hover:bg-wbg flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" strokeWidth={1.9} />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="p-[18px] overflow-y-auto space-y-5">
           
           {/* Comparison Cards */}
           <div className="grid grid-cols-3 gap-3">
             
             {/* Odoo */}
-            <div className="bg-white dark:bg-slate-850/50 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 text-center">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="bg-panel border border-line rounded-card p-4 text-center">
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-mut">
                 Imputé Odoo
               </div>
-              <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
-                {odooHours.toFixed(2)} <span className="text-xs font-normal text-slate-400">h</span>
+              <div className="text-[24px] font-extrabold tracking-[-0.02em] text-ink mt-1">
+                {odooHours.toFixed(2)} <span className="text-[12px] font-semibold text-mut">h</span>
               </div>
-              <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+              <div className="text-[11px] text-mut mt-0.5">
                 {row?.odooLinesCount || 0} {(row?.odooLinesCount || 0) > 1 ? 'imputations' : 'imputation'}
               </div>
             </div>
 
             {/* Badgeuse Total */}
-            <div className="bg-white dark:bg-slate-850/50 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 text-center">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="bg-panel border border-line rounded-card p-4 text-center">
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-mut">
                 Total Badgeuse
               </div>
-              <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
-                {totalBadgeuseHours.toFixed(2)} <span className="text-xs font-normal text-slate-400">h</span>
+              <div className="text-[24px] font-extrabold tracking-[-0.02em] text-ink mt-1">
+                {totalBadgeuseHours.toFixed(2)} <span className="text-[12px] font-semibold text-mut">h</span>
               </div>
-              <div className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
+              <div className="text-[11px] text-mut mt-0.5">
                 {lunchDeduction > 0 ? `Net : ${clockHours.toFixed(2)}h (-${(lunchDeduction * 60).toFixed(0)}m table)` : 'Sans déduction table'}
               </div>
             </div>
 
             {/* Statut / Règle */}
-            <div className="bg-white dark:bg-slate-850/50 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 text-center">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="bg-panel border border-line rounded-card p-4 text-center">
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-mut">
                 Écart (Badgeuse - Odoo)
               </div>
-              <div className={`text-2xl font-semibold font-mono tabular-nums mt-1 ${
+              <div className={`text-[24px] font-extrabold tracking-[-0.02em] mt-1 ${
                 ruleStatus === 'green'
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-ok'
                   : ruleStatus === 'orange'
-                  ? 'text-amber-700 dark:text-amber-400'
+                  ? 'text-ink'
                   : ruleStatus === 'red'
-                  ? 'text-rose-700 dark:text-rose-400'
-                  : 'text-slate-700 dark:text-slate-300'
+                  ? 'text-ko'
+                  : 'text-mut'
               }`}>
-                {diffBadgeuseOdoo > 0 ? `+${diffBadgeuseOdoo.toFixed(2)}` : diffBadgeuseOdoo.toFixed(2)} <span className="text-xs font-normal text-slate-400">h</span>
+                {diffBadgeuseOdoo > 0 ? `+${diffBadgeuseOdoo.toFixed(2)}` : diffBadgeuseOdoo.toFixed(2)} <span className="text-[12px] font-semibold text-mut">h</span>
               </div>
-              <div className="text-[11px] font-medium mt-0.5">
+              <div className="text-[11px] font-bold mt-0.5">
                 {ruleStatus === 'green' ? (
-                  <span className="text-emerald-700 dark:text-emerald-400 flex items-center justify-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" /> {ruleBadgeText}
+                  <span className="text-ok flex items-center justify-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" strokeWidth={1.9} /> {ruleBadgeText}
                   </span>
                 ) : ruleStatus === 'orange' ? (
-                  <span className="text-amber-700 dark:text-amber-400 flex items-center justify-center gap-1">
-                    <AlertTriangle className="w-3 h-3" /> {ruleBadgeText}
+                  <span className="text-ink flex items-center justify-center gap-1">
+                    <AlertTriangle className="w-3 h-3 text-acc" strokeWidth={1.9} /> {ruleBadgeText}
                   </span>
                 ) : ruleStatus === 'red' ? (
-                  <span className="text-rose-700 dark:text-rose-400 flex items-center justify-center gap-1">
-                    <AlertCircle className="w-3 h-3" /> {ruleBadgeText}
+                  <span className="text-ko flex items-center justify-center gap-1">
+                    <AlertCircle className="w-3 h-3" strokeWidth={1.9} /> {ruleBadgeText}
                   </span>
                 ) : (
-                  <span className="text-slate-500">
+                  <span className="text-mut">
                     {ruleBadgeText}
                   </span>
                 )}
@@ -197,40 +191,40 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
           </div>
 
           {/* Règle appliquée explicative */}
-          <div className={`p-3.5 rounded-lg border text-xs flex items-center gap-3 ${
+          <div className={`p-3.5 rounded-ctl border border-line text-[12px] flex items-center gap-3 ${
             ruleStatus === 'green'
-              ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-200'
+              ? 'bg-okbg text-ok'
               : ruleStatus === 'orange'
-              ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200/80 dark:border-amber-800/60 text-amber-800 dark:text-amber-200'
+              ? 'bg-accsoft text-accsoftink'
               : ruleStatus === 'red'
-              ? 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200/80 dark:border-rose-800/60 text-rose-800 dark:text-rose-200'
-              : 'bg-slate-50 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+              ? 'bg-kobg text-ko'
+              : 'bg-wbg text-mut'
           }`}>
             {ruleStatus === 'green' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-ok shrink-0" strokeWidth={1.9} />
             ) : ruleStatus === 'orange' ? (
-              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-accsoftink shrink-0" strokeWidth={1.9} />
             ) : ruleStatus === 'red' ? (
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-ko shrink-0" strokeWidth={1.9} />
             ) : (
-              <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
+              <Calendar className="w-4 h-4 text-mut shrink-0" strokeWidth={1.9} />
             )}
-            <div className="font-medium">
+            <div className="font-semibold">
               {ruleExplanation}
             </div>
           </div>
 
           {/* Section 1: Imputations Odoo */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-              <Briefcase className="w-3.5 h-3.5 text-slate-400" />
+            <h4 className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-mut flex items-center gap-2">
+              <Briefcase className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
               <span>Détail des feuilles de temps Odoo</span>
             </h4>
 
             {row?.odooDayDetail?.lines && row.odooDayDetail.lines.length > 0 ? (
-              <div className="border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-850 text-slate-500 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+              <div className="border border-line rounded-card overflow-hidden bg-panel">
+                <table className="w-full text-left text-[12.5px]">
+                  <thead className="bg-hov text-mut text-[10.5px] font-bold uppercase tracking-[0.06em] border-b border-line">
                     <tr>
                       <th className="py-2.5 px-3">Projet / Affaire</th>
                       <th className="py-2.5 px-3">Tâche</th>
@@ -238,19 +232,19 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
                       <th className="py-2.5 px-3 text-right">Durée</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                  <tbody className="divide-y divide-line bg-panel">
                     {row.odooDayDetail.lines.map((line: any) => (
-                      <tr key={line.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
-                        <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-white">
+                      <tr key={line.id} className="hover:bg-hov transition-colors">
+                        <td className="py-2.5 px-3 font-semibold text-ink">
                           {line.projectName}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300">
+                        <td className="py-2.5 px-3 text-ink">
                           {line.taskName || '—'}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-400 italic max-w-xs truncate">
+                        <td className="py-2.5 px-3 text-mut max-w-xs truncate">
                           {line.name || '—'}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-medium font-mono tabular-nums text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 text-right font-bold text-ink">
                           {line.unitAmount.toFixed(2)} h
                         </td>
                       </tr>
@@ -259,8 +253,8 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
                 </table>
               </div>
             ) : (
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-slate-400 shrink-0" />
+              <div className="p-3.5 rounded-ctl bg-wbg border border-line text-[12px] text-mut flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-mut shrink-0" strokeWidth={1.9} />
                 <span>Aucune imputation Odoo enregistrée sur cette journée.</span>
               </div>
             )}
@@ -268,55 +262,55 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
 
           {/* Section 2: Relevé Badgeuse */}
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+            <h4 className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-mut flex items-center gap-2">
+              <Clock className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
               <span>Pointages bruts de la badgeuse</span>
             </h4>
 
             {row?.rawClockRecord ? (
-              <div className="border border-slate-200/80 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-850/40 space-y-3">
-                <div className="flex flex-wrap items-center justify-between text-xs">
-                  <span className="text-slate-500 dark:text-slate-400">Nom brut dans le fichier :</span>
-                  <span className="font-semibold text-slate-900 dark:text-white">{row.rawClockRecord.employeeNameRaw}</span>
+              <div className="border border-line rounded-card p-4 bg-wbg space-y-3">
+                <div className="flex flex-wrap items-center justify-between text-[12px]">
+                  <span className="text-mut">Nom brut dans le fichier :</span>
+                  <span className="font-bold text-ink">{row.rawClockRecord.employeeNameRaw}</span>
                 </div>
 
                 {/* Pointages chronologiques */}
-                <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 text-center">
-                    <div className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Créneau 1</div>
-                    <div className="font-mono tabular-nums text-xs font-medium text-slate-800 dark:text-slate-200 mt-0.5">
-                      {row.rawClockRecord.in1 || '—'} <ArrowRight className="w-2.5 h-2.5 inline mx-0.5 text-slate-400" /> {row.rawClockRecord.out1 || '—'}
+                <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-line">
+                  <div className="bg-panel p-2.5 rounded-ctl border border-line text-center">
+                    <div className="text-[10px] font-bold text-mut uppercase tracking-[0.06em]">Créneau 1</div>
+                    <div className="text-[12px] font-bold text-ink mt-0.5">
+                      {row.rawClockRecord.in1 || '—'} <ArrowRight className="w-3 h-3 inline mx-0.5 text-mut" strokeWidth={1.9} /> {row.rawClockRecord.out1 || '—'}
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 text-center">
-                    <div className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Créneau 2</div>
-                    <div className="font-mono tabular-nums text-xs font-medium text-slate-800 dark:text-slate-200 mt-0.5">
-                      {row.rawClockRecord.in2 || '—'} <ArrowRight className="w-2.5 h-2.5 inline mx-0.5 text-slate-400" /> {row.rawClockRecord.out2 || '—'}
+                  <div className="bg-panel p-2.5 rounded-ctl border border-line text-center">
+                    <div className="text-[10px] font-bold text-mut uppercase tracking-[0.06em]">Créneau 2</div>
+                    <div className="text-[12px] font-bold text-ink mt-0.5">
+                      {row.rawClockRecord.in2 || '—'} <ArrowRight className="w-3 h-3 inline mx-0.5 text-mut" strokeWidth={1.9} /> {row.rawClockRecord.out2 || '—'}
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 text-center">
-                    <div className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">Créneau 3</div>
-                    <div className="font-mono tabular-nums text-xs font-medium text-slate-800 dark:text-slate-200 mt-0.5">
-                      {row.rawClockRecord.in3 || '—'} <ArrowRight className="w-2.5 h-2.5 inline mx-0.5 text-slate-400" /> {row.rawClockRecord.out3 || '—'}
+                  <div className="bg-panel p-2.5 rounded-ctl border border-line text-center">
+                    <div className="text-[10px] font-bold text-mut uppercase tracking-[0.06em]">Créneau 3</div>
+                    <div className="text-[12px] font-bold text-ink mt-0.5">
+                      {row.rawClockRecord.in3 || '—'} <ArrowRight className="w-3 h-3 inline mx-0.5 text-mut" strokeWidth={1.9} /> {row.rawClockRecord.out3 || '—'}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between text-xs pt-2 text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
-                  <span>Temps brut : <strong className="font-mono tabular-nums text-slate-700 dark:text-slate-200">{row.rawClockHours.toFixed(2)} h</strong></span>
+                <div className="flex flex-wrap items-center justify-between text-[12px] pt-2 text-mut border-t border-line">
+                  <span>Temps brut : <strong className="text-ink">{row.rawClockHours.toFixed(2)} h</strong></span>
                   {lunchDeduction > 0 && (
-                    <span className="text-amber-700 dark:text-amber-400 font-medium">
+                    <span className="text-ink font-semibold">
                       Déduction pause midi : -{(lunchDeduction * 60).toFixed(0)} min
                     </span>
                   )}
-                  <span>Temps retenu : <strong className="font-mono tabular-nums text-slate-900 dark:text-white">{clockHours.toFixed(2)} h</strong></span>
+                  <span>Temps retenu : <strong className="text-ink">{clockHours.toFixed(2)} h</strong></span>
                 </div>
               </div>
             ) : (
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-slate-400 shrink-0" />
+              <div className="p-3.5 rounded-ctl bg-wbg border border-line text-[12px] text-mut flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-mut shrink-0" strokeWidth={1.9} />
                 <span>Aucun pointage badgeuse enregistré pour ce collaborateur à cette date.</span>
               </div>
             )}
@@ -325,11 +319,11 @@ export const ClockDayDetailModal: React.FC<ClockDayDetailModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 flex justify-end">
+        <div className="px-[18px] py-3.5 border-t border-line bg-hov flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-900 transition-colors cursor-pointer shadow-xs"
+            className="px-4 py-2 rounded-ctl text-[12px] font-bold bg-ink text-panel hover:opacity-90 transition-opacity cursor-pointer"
           >
             Fermer
           </button>

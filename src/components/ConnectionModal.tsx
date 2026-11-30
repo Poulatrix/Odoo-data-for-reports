@@ -11,11 +11,7 @@ import {
   Sparkles, 
   HelpCircle, 
   ShieldCheck, 
-  ExternalLink,
-  ChevronRight,
-  Server,
-  Activity,
-  Wifi
+  Activity
 } from 'lucide-react';
 import { OdooConnectionCredentials, OdooConnectionState } from '../types/odoo';
 import { odooClient } from '../services/odooClient';
@@ -98,7 +94,6 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
     setIsTesting(false);
 
     if (res.success) {
-      // Save credentials into Firestore if logged in
       if (currentUser) {
         try {
           await saveCredentials(creds);
@@ -167,13 +162,13 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-in fade-in duration-150">
+      <div className="bg-panel rounded-card border border-line w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] text-ink">
         
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
-          <div className="flex items-center space-x-3">
-            <div className="w-[82px] h-[36px] rounded-xl bg-white border border-slate-200/90 dark:border-slate-700 shadow-2xs overflow-hidden shrink-0 flex items-center justify-center">
+        <div className="px-[18px] py-3.5 border-b border-line flex items-center justify-between bg-hov">
+          <div className="flex items-center gap-3">
+            <div className="w-[82px] h-[36px] rounded-ctl bg-white border border-line overflow-hidden shrink-0 flex items-center justify-center">
               <img
                 src="/assets/aistudio/odoo-data-report_0b974500.png"
                 alt="Logo Odoo Data Report"
@@ -181,90 +176,82 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
               />
             </div>
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="text-[14px] font-bold text-ink">
                 Configuration de l'instance Odoo
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-[11.5px] text-mut">
                 Connectez votre ERP Odoo via API sécurisée XML-RPC / JSON-RPC
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-ctl text-mut hover:text-ink hover:bg-wbg flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.9} />
           </button>
         </div>
 
         {/* Tab Selector */}
-        <div className="px-6 pt-4 border-b border-slate-200 dark:border-slate-800 flex space-x-4">
+        <div className="px-[18px] pt-3 border-b border-line flex gap-4 bg-panel">
           <button
             onClick={() => setActiveTab('real')}
-            className={`pb-3 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2 ${
+            className={`pb-2.5 text-[12px] font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'real'
-                ? 'border-purple-600 text-purple-600 dark:text-purple-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                ? 'border-ink text-ink'
+                : 'border-transparent text-mut hover:text-ink'
             }`}
           >
-            <Globe className="w-4 h-4" />
+            <Globe className="w-4 h-4" strokeWidth={1.9} />
             <span>Mon Instance Odoo (Live API)</span>
           </button>
 
           <button
             onClick={() => setActiveTab('demo')}
-            className={`pb-3 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-2 ${
+            className={`pb-2.5 text-[12px] font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
               activeTab === 'demo'
-                ? 'border-purple-600 text-purple-600 dark:text-purple-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                ? 'border-ink text-ink'
+                : 'border-transparent text-mut hover:text-ink'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-amber-500" />
+            <Sparkles className="w-4 h-4" strokeWidth={1.9} />
             <span>Mode Démo Sandbox (Odoo v17)</span>
           </button>
         </div>
 
         {/* Content Area */}
-        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-[18px] overflow-y-auto space-y-4 flex-1">
           
           {/* Current Connection Status & Ping Overview Card */}
-          <div className={`p-4 rounded-2xl border transition-all ${
-            connectionState.isDemoMode
-              ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60'
-              : connectionState.isConnected
-              ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60'
-              : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/60'
-          }`}>
+          <div className="p-3.5 rounded-card border border-line bg-wbg">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-center space-x-3">
-                <span className="relative flex h-3 w-3 shrink-0">
-                  <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                    connectionState.isDemoMode ? 'bg-amber-400' : connectionState.isConnected ? 'bg-emerald-400' : 'bg-rose-400'
-                  }`}></span>
-                  <span className={`relative inline-flex rounded-full h-3 w-3 ${
-                    connectionState.isDemoMode ? 'bg-amber-500' : connectionState.isConnected ? 'bg-emerald-500' : 'bg-rose-500'
-                  }`}></span>
-                </span>
+              <div className="flex items-center gap-3">
+                <span className={`w-2 h-2 rounded-full shrink-0 ${
+                  connectionState.isDemoMode ? 'bg-acc' : connectionState.isConnected ? 'bg-ok' : 'bg-ko'
+                }`} />
                 <div>
-                  <div className="flex items-center space-x-2">
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-white">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-[12.5px] font-bold text-ink">
                       {connectionState.isDemoMode 
                         ? 'Mode Démo Sandbox Actif' 
                         : connectionState.isConnected 
                         ? 'Instance Odoo Connectée & Opérationnelle' 
                         : 'Aucune Connexion Odoo Active'}
                     </h3>
-                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                    <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold ${
                       connectionState.isDemoMode
-                        ? 'bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300'
+                        ? 'bg-panel text-ink border border-line'
                         : connectionState.isConnected
-                        ? 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300'
-                        : 'bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-300'
+                        ? 'bg-okbg text-ok'
+                        : 'bg-kobg text-ko'
                     }`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${
+                        connectionState.isDemoMode ? 'bg-acc' : connectionState.isConnected ? 'bg-ok' : 'bg-ko'
+                      }`} />
                       {connectionState.isDemoMode ? 'Sandbox v17' : connectionState.isConnected ? 'Live XML-RPC' : 'Hors-ligne'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                  <p className="text-[11.5px] text-mut mt-0.5">
                     {connectionState.isDemoMode 
                       ? 'Environnement de simulation avec données d\'exemple Ecomi.' 
                       : connectionState.isConnected
@@ -275,23 +262,23 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
               </div>
 
               {/* Status Metrics (URL, DB, Latency) */}
-              <div className="flex items-center flex-wrap gap-2 text-xs">
+              <div className="flex items-center flex-wrap gap-2 text-[11.5px]">
                 {connectionState.credentials?.url && (
-                  <div className="px-2.5 py-1 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center space-x-1.5 text-slate-700 dark:text-slate-300 text-[11px]">
-                    <Globe className="w-3 h-3 text-purple-600 dark:text-purple-400" />
-                    <span className="font-mono">{connectionState.credentials.url.replace(/^https?:\/\//, '')}</span>
+                  <div className="px-2.5 py-1 rounded-[5px] bg-panel border border-line flex items-center gap-1.5 text-ink">
+                    <Globe className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
+                    <span className="font-semibold">{connectionState.credentials.url.replace(/^https?:\/\//, '')}</span>
                   </div>
                 )}
                 {connectionState.credentials?.db && (
-                  <div className="px-2.5 py-1 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center space-x-1.5 text-slate-700 dark:text-slate-300 text-[11px]">
-                    <Database className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
+                  <div className="px-2.5 py-1 rounded-[5px] bg-panel border border-line flex items-center gap-1.5 text-ink">
+                    <Database className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
                     <span className="font-semibold">{connectionState.credentials.db}</span>
                   </div>
                 )}
                 {connectionState.latencyMs !== undefined && (
-                  <div className="px-2.5 py-1 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center space-x-1.5 text-emerald-700 dark:text-emerald-400 text-[11px]">
-                    <Activity className="w-3 h-3" />
-                    <span className="font-mono font-bold">{connectionState.latencyMs} ms</span>
+                  <div className="px-2.5 py-1 rounded-[5px] bg-okbg flex items-center gap-1.5 text-ok font-bold">
+                    <Activity className="w-3.5 h-3.5" strokeWidth={1.9} />
+                    <span>{connectionState.latencyMs} ms</span>
                   </div>
                 )}
               </div>
@@ -302,61 +289,61 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
             <div className="space-y-4">
               
               {/* Form inputs */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 
                 {/* Instance URL */}
                 <div className="md:col-span-2 space-y-1.5">
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                    URL de l'instance Odoo <span className="text-rose-500">*</span>
+                  <label className="block text-[12px] font-semibold text-ink">
+                    URL de l'instance Odoo <span className="text-ko">*</span>
                   </label>
                   <div className="relative">
-                    <Globe className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Globe className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                     <input
                       id="odoo-url-input"
                       type="url"
                       value={url}
                       onChange={(e) => setUrl(e.target.value)}
                       placeholder="https://mon-entreprise.odoo.com"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                      className="w-full pl-9 pr-3 py-2 text-[12.5px] rounded-ctl border border-line bg-wbg text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] text-mut">
                     Prend en charge Odoo Online (SaaS), Odoo.sh et les serveurs On-Premises (v12 à v18).
                   </p>
                 </div>
 
                 {/* DB Name */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Nom de la Base de Données <span className="text-rose-500">*</span>
+                  <label className="block text-[12px] font-semibold text-ink">
+                    Nom de la Base de Données <span className="text-ko">*</span>
                   </label>
                   <div className="relative">
-                    <Database className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Database className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                     <input
                       id="odoo-db-input"
                       type="text"
                       value={db}
                       onChange={(e) => setDb(e.target.value)}
                       placeholder="ex: mon-entreprise-prod"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full pl-9 pr-3 py-2 text-[12.5px] rounded-ctl border border-line bg-wbg text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                     />
                   </div>
                 </div>
 
                 {/* Email / Username */}
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                    Email / Nom d'utilisateur <span className="text-rose-500">*</span>
+                  <label className="block text-[12px] font-semibold text-ink">
+                    Email / Nom d'utilisateur <span className="text-ko">*</span>
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <Mail className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                     <input
                       id="odoo-username-input"
                       type="text"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       placeholder="admin@mon-entreprise.com"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full pl-9 pr-3 py-2 text-[12.5px] rounded-ctl border border-line bg-wbg text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                     />
                   </div>
                 </div>
@@ -364,27 +351,27 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
                 {/* API Key */}
                 <div className="md:col-span-2 space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                      Clé d'API Odoo (ou mot de passe) <span className="text-rose-500">*</span>
+                    <label className="block text-[12px] font-semibold text-ink">
+                      Clé d'API Odoo (ou mot de passe) <span className="text-ko">*</span>
                     </label>
                     <button
                       type="button"
                       onClick={() => setShowGuide(!showGuide)}
-                      className="text-[11px] text-purple-600 dark:text-purple-400 hover:underline flex items-center space-x-1 cursor-pointer"
+                      className="text-[11.5px] font-semibold text-mut hover:text-ink hover:underline flex items-center gap-1 cursor-pointer"
                     >
-                      <HelpCircle className="w-3.5 h-3.5" />
+                      <HelpCircle className="w-3.5 h-3.5" strokeWidth={1.9} />
                       <span>Où trouver ma clé d'API ?</span>
                     </button>
                   </div>
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+                    <KeyRound className="w-4 h-4 absolute left-3 top-2.5 text-mut" strokeWidth={1.9} />
                     <input
                       id="odoo-apikey-input"
                       type="password"
                       value={apiKey}
                       onChange={(e) => setApiKey(e.target.value)}
                       placeholder="Clé générée depuis votre profil Odoo (ex: a1b2c3d4e5f6...)"
-                      className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full pl-9 pr-3 py-2 text-[12.5px] rounded-ctl border border-line bg-wbg text-ink placeholder:text-mut focus:outline-none focus:border-ink transition-colors"
                     />
                   </div>
                 </div>
@@ -393,12 +380,12 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
 
               {/* Guide accordion */}
               {showGuide && (
-                <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-xs space-y-2 text-slate-700 dark:text-slate-300 animate-in slide-in-from-top-2">
-                  <div className="font-semibold text-purple-900 dark:text-purple-300 flex items-center space-x-1">
-                    <ShieldCheck className="w-4 h-4 text-purple-600" />
+                <div className="p-3.5 rounded-ctl bg-wbg border border-line text-[12px] space-y-2 text-ink animate-in slide-in-from-top-2">
+                  <div className="font-bold text-ink flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-ok" strokeWidth={1.9} />
                     <span>Comment générer votre clé API Odoo (recommandé) :</span>
                   </div>
-                  <ol className="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300 text-[11px]">
+                  <ol className="list-decimal list-inside space-y-1 text-mut text-[11.5px]">
                     <li>Connectez-vous à votre instance Odoo en tant qu'administrateur ou utilisateur.</li>
                     <li>Cliquez sur votre avatar en haut à droite &gt; <strong>Préférences</strong> (ou Mon Profil).</li>
                     <li>Ouvrez l'onglet <strong>Sécurité du compte</strong> &gt; section <strong>Clés d'API</strong>.</li>
@@ -409,21 +396,21 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
 
               {/* Test Result Message */}
               {testResult && (
-                <div className={`p-3.5 rounded-xl text-xs flex items-start space-x-2.5 border ${
+                <div className={`p-3.5 rounded-ctl text-[12px] flex items-start gap-2.5 border border-line ${
                   testResult.success 
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-                    : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300'
+                    ? 'bg-okbg text-ok'
+                    : 'bg-kobg text-ko'
                 }`}>
                   {testResult.success ? (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-ok shrink-0 mt-0.5" strokeWidth={1.9} />
                   ) : (
-                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-ko shrink-0 mt-0.5" strokeWidth={1.9} />
                   )}
                   <div className="space-y-1">
-                    <p className="font-semibold">
+                    <p className="font-bold">
                       {testResult.success ? 'Connexion à Odoo validée avec succès !' : 'Échec du test de connexion'}
                     </p>
-                    <p className="text-[11px] opacity-90 leading-relaxed">
+                    <p className="text-[11.5px] text-ink leading-relaxed">
                       {testResult.success
                         ? `Version détectée : ${testResult.serverVersion || 'Odoo ERP'} • UID utilisateur : ${testResult.uid} • Temps de réponse : ${testResult.latencyMs}ms`
                         : (typeof testResult.error === 'object'
@@ -435,32 +422,32 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
               )}
 
               {/* Security Banner */}
-              <div className="flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl">
-                <ShieldCheck className="w-4 h-4 text-purple-600 shrink-0" />
+              <div className="flex items-center gap-2 text-[11.5px] text-mut bg-wbg border border-line p-2.5 rounded-ctl">
+                <ShieldCheck className="w-4 h-4 text-ok shrink-0" strokeWidth={1.9} />
                 <span>Les identifiants sont chiffrés et transmis directement à votre instance sans intermédiaire.</span>
               </div>
 
             </div>
           ) : (
             /* Demo Tab */
-            <div className="space-y-4 text-center py-4">
-              <div className="w-14 h-14 bg-amber-100 dark:bg-amber-950/50 rounded-2xl flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400 shadow-inner">
-                <Sparkles className="w-7 h-7" />
+            <div className="space-y-4 text-center py-3">
+              <div className="w-12 h-12 bg-accsoft text-accsoftink rounded-ctl flex items-center justify-center mx-auto">
+                <Sparkles className="w-6 h-6" strokeWidth={1.9} />
               </div>
               <div className="max-w-md mx-auto space-y-1.5">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 className="text-[14px] font-bold text-ink">
                   Sandbox Odoo v17 Enterprise pré-remplie
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-[12px] text-mut">
                   Idéal pour explorer immédiatement l'application sans renseigner d'instance Odoo. Contient des données réalistes (Devis, Commandes de vente, Factures clients, Contacts et Articles).
                 </p>
               </div>
 
-              <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl text-left text-xs space-y-2 border border-slate-200 dark:border-slate-700">
-                <div className="font-semibold text-slate-700 dark:text-slate-300">
+              <div className="bg-wbg p-4 rounded-ctl text-left text-[12px] space-y-2 border border-line">
+                <div className="font-bold text-ink">
                   Modèles inclus dans la démo :
                 </div>
-                <ul className="grid grid-cols-2 gap-2 text-slate-600 dark:text-slate-400 text-[11px]">
+                <ul className="grid grid-cols-2 gap-2 text-mut text-[11.5px]">
                   <li>• <code>sale.order</code> (Commandes & Devis)</li>
                   <li>• <code>account.move</code> (Factures & Avoirs)</li>
                   <li>• <code>res.partner</code> (Clients & Fournisseurs)</li>
@@ -473,9 +460,9 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
               <button
                 id="start-demo-btn"
                 onClick={handleActivateDemoMode}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold text-xs shadow-md shadow-amber-500/20 transition-all cursor-pointer flex items-center justify-center space-x-2"
+                className="w-full py-2.5 px-4 rounded-ctl bg-acc hover:opacity-90 text-accink font-bold text-[12.5px] transition-opacity cursor-pointer flex items-center justify-center gap-2"
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4" strokeWidth={1.9} />
                 <span>Activer le Mode Démo Sandbox</span>
               </button>
             </div>
@@ -484,16 +471,16 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
 
         {/* Modal Footer */}
         {activeTab === 'real' && (
-          <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50 flex-wrap gap-2">
-            <div className="flex items-center space-x-2">
+          <div className="px-[18px] py-3.5 border-t border-line flex items-center justify-between bg-hov flex-wrap gap-2">
+            <div className="flex items-center gap-2">
               <button
                 id="test-connection-btn"
                 type="button"
                 onClick={handleTestConnection}
                 disabled={isTesting || !url || !db || !username || !apiKey}
-                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors disabled:opacity-50 cursor-pointer flex items-center space-x-1.5"
+                className="px-3.5 py-2 text-[12px] font-semibold rounded-ctl bg-panel border border-line hover:bg-wbg text-ink transition-colors disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
               >
-                {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.9} /> : null}
                 <span>Tester la connexion</span>
               </button>
 
@@ -501,18 +488,18 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
                 <button
                   type="button"
                   onClick={handleClearCredentials}
-                  className="px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition-colors cursor-pointer"
+                  className="px-3 py-2 text-[12px] font-semibold text-ko hover:bg-kobg rounded-ctl transition-colors cursor-pointer"
                 >
                   Effacer
                 </button>
               )}
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="px-3.5 py-2 text-[12px] font-semibold rounded-ctl bg-panel border border-line text-mut hover:text-ink hover:bg-wbg transition-colors cursor-pointer"
               >
                 Annuler
               </button>
@@ -521,9 +508,9 @@ export const ConnectionModal: React.FC<ConnectionModalProps> = ({
                 type="button"
                 onClick={handleSaveRealConnection}
                 disabled={isTesting || !url || !db || !username || !apiKey}
-                className="px-5 py-2 text-xs font-semibold rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-sm transition-all disabled:opacity-50 cursor-pointer flex items-center space-x-1.5"
+                className="px-4 py-2 text-[12px] font-bold rounded-ctl bg-acc hover:opacity-90 text-accink transition-opacity disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
               >
-                {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
+                {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.9} /> : null}
                 <span>Enregistrer & Connecter</span>
               </button>
             </div>

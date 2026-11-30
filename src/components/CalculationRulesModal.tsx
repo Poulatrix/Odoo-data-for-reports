@@ -7,10 +7,6 @@ import {
   Clock, 
   Scale, 
   FileSpreadsheet, 
-  BarChart3, 
-  Sparkles,
-  CheckCircle2,
-  HelpCircle,
   Search
 } from 'lucide-react';
 
@@ -34,7 +30,6 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
       category: 'inflow',
       title: "Augmentation de l'Encours (Achats engagés du mois)",
       icon: PackagePlus,
-      color: 'amber',
       formula: "Somme (Montant HT commandé - Montant HT déjà facturé) sur commandes d'achat >= 500 €",
       details: [
         "Seules les commandes d'achat avec un total >= 500 € HT sont additionnées à l'encours.",
@@ -48,7 +43,6 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
       category: 'outflow',
       title: "Sorties d'Encours Achats (Ventes facturées du mois)",
       icon: PackageMinus,
-      color: 'sky',
       formula: "Somme des achats et sous-traitances rattachés aux affaires facturées aux clients",
       details: [
         "Filtre les factures clients (out_invoice) émises sur le mois civil sélectionné.",
@@ -62,7 +56,6 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
       category: 'uninvoiced',
       title: "Affaires à Facturer & Rentabilité Réelle",
       icon: FileSpreadsheet,
-      color: 'blue',
       formula: "Marge = Ventes HT - (Heures x 77,76 € + Factures Fournisseurs + Écritures Directes inversées)",
       details: [
         "Valorisation horaire : Coût interne à 77,76 €/h et valorisation commerciale à 90,00 €/h.",
@@ -76,7 +69,6 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
       category: 'timesheets',
       title: "Contrôle des Pointages Matriciels (Audit RH)",
       icon: Clock,
-      color: 'violet',
       formula: "Taux de conformité = (Jours conformes / Jours ouvrés travaillés) x 100",
       details: [
         "Matrice quotidienne des collaborateurs sur la période sélectionnée.",
@@ -89,7 +81,6 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
       category: 'moulds',
       title: "Poids des Moules Neufs (Contrôle Logistique)",
       icon: Scale,
-      color: 'rose',
       formula: "Détection des anomalies si Poids net / Poids brut = 0 kg sur articles de moules neufs",
       details: [
         "Scanne les lignes de commandes de vente étiquetées ou typées 'Moule neuf'.",
@@ -107,22 +98,22 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-in fade-in duration-150" onClick={onClose}>
       <div 
-        className="w-full max-w-2xl bg-white dark:bg-[#0f172a] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col max-h-[85vh] overflow-hidden"
+        className="w-full max-w-2xl bg-panel rounded-card border border-line flex flex-col max-h-[85vh] overflow-hidden text-ink"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-2xl bg-sky-500/10 text-sky-500 dark:text-sky-400">
-              <Info className="w-5 h-5" />
+        <div className="flex items-center justify-between px-[18px] py-3.5 border-b border-line bg-hov">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <Info className="w-4 h-4" strokeWidth={1.9} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="text-[14px] font-bold text-ink">
                 Règles de Calcul & Formules Métier
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-[11.5px] text-mut mt-0.5">
                 Documentation des règles de gestion appliquées dans le cockpit Ecomi Drive.
               </p>
             </div>
@@ -130,95 +121,73 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
           
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-ctl text-mut hover:text-ink hover:bg-wbg flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" strokeWidth={1.9} />
           </button>
         </div>
 
         {/* Search & Tabs */}
-        <div className="px-6 py-3 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/30 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center space-x-1 overflow-x-auto no-scrollbar w-full sm:w-auto">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                activeTab === 'all'
-                  ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-white shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              Toutes
-            </button>
-            <button
-              onClick={() => setActiveTab('inflow')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                activeTab === 'inflow'
-                  ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-white shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              Encours Achats
-            </button>
-            <button
-              onClick={() => setActiveTab('uninvoiced')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                activeTab === 'uninvoiced'
-                  ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-white shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              Affaires
-            </button>
-            <button
-              onClick={() => setActiveTab('timesheets')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                activeTab === 'timesheets'
-                  ? 'bg-slate-900 text-white dark:bg-slate-800 dark:text-white shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
-              }`}
-            >
-              Pointages
-            </button>
+        <div className="px-[18px] py-3 border-b border-line bg-panel flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar w-full sm:w-auto p-0.5 rounded-ctl border border-line bg-wbg">
+            {[
+              { id: 'all', label: 'Toutes' },
+              { id: 'inflow', label: 'Encours Achats' },
+              { id: 'uninvoiced', label: 'Affaires' },
+              { id: 'timesheets', label: 'Pointages' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`px-3 py-1 rounded-[5px] text-[11.5px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-ink text-panel'
+                    : 'text-mut hover:text-ink'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
           <div className="relative w-full sm:w-48">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-mut absolute left-2.5 top-2.5" strokeWidth={1.9} />
             <input
               type="text"
               placeholder="Rechercher une règle..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500"
+              className="w-full pl-8 pr-3 py-1.5 text-[12px] rounded-ctl bg-wbg border border-line text-ink placeholder:text-mut focus:outline-none focus:border-ink"
             />
           </div>
         </div>
 
         {/* Content list */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-[18px] space-y-3">
           {filteredRules.map((rule) => {
             const Icon = rule.icon;
             return (
               <div 
                 key={rule.id}
-                className="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/40 space-y-3"
+                className="p-4 rounded-card border border-line bg-panel space-y-2.5"
               >
-                <div className="flex items-center space-x-3">
-                  <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                    <Icon className="w-4 h-4 text-sky-500" />
+                <div className="flex items-center gap-2.5">
+                  <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" strokeWidth={1.9} />
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-[13.5px] font-bold text-ink">
                     {rule.title}
                   </h4>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 font-mono text-xs text-sky-600 dark:text-sky-300 font-semibold">
+                <div className="p-2.5 rounded-ctl bg-wbg border border-line text-[12px] text-ink font-semibold">
                   {rule.formula}
                 </div>
 
-                <ul className="space-y-1.5 pt-1 text-xs text-slate-600 dark:text-slate-300">
+                <ul className="space-y-1.5 pt-0.5 text-[12px] text-mut">
                   {rule.details.map((d, idx) => (
-                    <li key={idx} className="flex items-start space-x-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0 mt-1.5" />
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-ink shrink-0 mt-1.5" />
                       <span className="leading-relaxed">{d}</span>
                     </li>
                   ))}
@@ -229,10 +198,10 @@ export const CalculationRulesModal: React.FC<CalculationRulesModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 flex justify-end">
+        <div className="px-[18px] py-3.5 border-t border-line bg-hov flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity cursor-pointer"
+            className="px-4 py-2 text-[12px] font-bold rounded-ctl bg-ink text-panel hover:opacity-90 transition-opacity cursor-pointer"
           >
             Fermer
           </button>

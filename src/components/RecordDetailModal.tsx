@@ -3,17 +3,12 @@ import {
   X, 
   Copy, 
   Check, 
-  ExternalLink, 
-  Layers, 
   Code, 
   ListTree, 
-  Calendar, 
-  User, 
-  Hash, 
   FileText 
 } from 'lucide-react';
 import { OdooFieldDefinition } from '../types/odoo';
-import { formatCurrency, formatDate, getMany2OneDisplay } from '../utils/formatters';
+import { formatCurrency, formatDate } from '../utils/formatters';
 
 interface RecordDetailModalProps {
   isOpen: boolean;
@@ -44,78 +39,78 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
   const recordEntries = Object.entries(record);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-in fade-in duration-150">
+      <div className="bg-panel rounded-card border border-line w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh] text-ink">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400">
-              <FileText className="w-5 h-5" />
+        <div className="px-[18px] py-3.5 border-b border-line flex items-center justify-between bg-hov">
+          <div className="flex items-center gap-3">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <FileText className="w-4 h-4" strokeWidth={1.9} />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-[14px] font-bold text-ink">
                   {record.name || record.display_name || `Enregistrement #${record.id}`}
                 </h3>
-                <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                <span className="px-2 py-0.5 text-[11px] font-bold rounded-[5px] bg-wbg text-mut border border-line">
                   ID: {record.id}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <p className="text-[11.5px] text-mut">
                 Modèle Odoo : {modelName}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             <button
               onClick={handleCopyJson}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center space-x-1.5 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-ctl border border-line bg-panel text-[12px] font-semibold text-ink hover:bg-wbg transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Copier le JSON brut de l'enregistrement"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-ok" strokeWidth={1.9} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.9} />}
               <span>{copied ? 'Copié !' : 'Copier JSON'}</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-ctl text-mut hover:text-ink hover:bg-wbg flex items-center justify-center transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" strokeWidth={1.9} />
             </button>
           </div>
         </div>
 
         {/* Tab switch */}
-        <div className="px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex space-x-4">
+        <div className="px-[18px] pt-3 border-b border-line flex gap-4 bg-panel">
           <button
             onClick={() => setActiveTab('formatted')}
-            className={`pb-2.5 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-1.5 ${
+            className={`pb-2.5 text-[12px] font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'formatted'
-                ? 'border-purple-600 text-purple-600 dark:text-purple-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                ? 'border-ink text-ink'
+                : 'border-transparent text-mut hover:text-ink'
             }`}
           >
-            <ListTree className="w-3.5 h-3.5" />
+            <ListTree className="w-3.5 h-3.5" strokeWidth={1.9} />
             <span>Vue Structurée des Champs</span>
           </button>
           <button
             onClick={() => setActiveTab('raw')}
-            className={`pb-2.5 text-xs font-semibold border-b-2 transition-all cursor-pointer flex items-center space-x-1.5 ${
+            className={`pb-2.5 text-[12px] font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'raw'
-                ? 'border-purple-600 text-purple-600 dark:text-purple-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-300'
+                ? 'border-ink text-ink'
+                : 'border-transparent text-mut hover:text-ink'
             }`}
           >
-            <Code className="w-3.5 h-3.5" />
+            <Code className="w-3.5 h-3.5" strokeWidth={1.9} />
             <span>Payload JSON Odoo</span>
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto flex-1">
+        <div className="p-[18px] overflow-y-auto flex-1">
           {activeTab === 'formatted' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {recordEntries.map(([key, val]) => {
                 const fieldDef = fieldDefs[key];
                 const fieldLabel = fieldDef?.string || key;
@@ -140,17 +135,17 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
                 return (
                   <div 
                     key={key} 
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800 space-y-1"
+                    className="p-3 rounded-ctl bg-wbg border border-line space-y-1"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12px] font-semibold text-mut">
                         {fieldLabel}
                       </span>
-                      <span className="text-[10px] font-mono text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950 px-1.5 py-0.5 rounded">
+                      <span className="text-[10.5px] font-bold text-ink bg-panel border border-line px-1.5 py-0.5 rounded-[4px]">
                         {key}
                       </span>
                     </div>
-                    <div className="text-xs font-mono text-slate-900 dark:text-white break-words">
+                    <div className="text-[12.5px] font-semibold text-ink break-words">
                       {renderedVal}
                     </div>
                   </div>
@@ -158,17 +153,17 @@ export const RecordDetailModal: React.FC<RecordDetailModalProps> = ({
               })}
             </div>
           ) : (
-            <pre className="p-4 rounded-xl bg-slate-950 text-emerald-400 text-xs font-mono overflow-x-auto">
+            <pre className="p-4 rounded-ctl bg-wbg border border-line text-ink text-[12px] overflow-x-auto">
               {JSON.stringify(record, null, 2)}
             </pre>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-slate-100 dark:border-slate-800 flex justify-end bg-slate-50/50 dark:bg-slate-900/50">
+        <div className="px-[18px] py-3.5 border-t border-line flex justify-end bg-hov">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            className="px-4 py-2 text-[12px] font-bold rounded-ctl bg-ink text-panel hover:opacity-90 transition-opacity cursor-pointer"
           >
             Fermer
           </button>

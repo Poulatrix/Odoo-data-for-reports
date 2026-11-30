@@ -1,10 +1,9 @@
 import React from 'react';
-import { 
-  Database, 
-  Settings, 
-  RefreshCw, 
-  Sun, 
-  Moon, 
+import {
+  Settings,
+  RefreshCw,
+  Sun,
+  Moon,
   FileSpreadsheet,
   Clock,
   Scale,
@@ -14,7 +13,6 @@ import {
   Plus,
   User,
   LogOut,
-  Sparkles
 } from 'lucide-react';
 import { EcomiLogo } from './EcomiLogo';
 import { OdooModelConfig, OdooConnectionState } from '../types/odoo';
@@ -51,37 +49,33 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleDarkMode,
   onRefreshData,
   isRefreshing,
-  cacheInfo,
   userEmail,
   userName,
   onOpenSecurity,
-  onLogout
+  onLogout,
 }) => {
   return (
-    <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 transition-colors">
+    <header className="bg-panel border-b border-line sticky top-0 z-30 transition-colors">
       {/* Top Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          
-          {/* Logo & Brand & Easter Egg */}
+          {/* Logo & Brand */}
           <div className="flex items-center space-x-3 cursor-pointer group" onClick={() => onSelectView('home')}>
             <EcomiLogo size="md" showSubtitle={true} />
-            <div className="h-7 w-px bg-slate-200 dark:bg-slate-800 mx-1 hidden sm:block"></div>
+            <div className="h-7 w-px bg-line mx-1 hidden sm:block" />
             <div className="hidden sm:flex flex-col justify-center">
               <div className="flex items-center space-x-1.5">
-                <span className="text-xs font-bold tracking-tight text-[#0B2559] dark:text-blue-300">
+                <span className="text-[12px] font-bold tracking-tight text-ink">
                   Portail Odoo
                 </span>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-[#0B2559]/10 text-[#0B2559] dark:bg-blue-950/60 dark:text-blue-300 border border-[#0B2559]/20">
+                <span className="px-1.5 py-0.5 rounded-[5px] text-[10px] font-bold bg-okbg text-ok">
                   Live
                 </span>
               </div>
-              {/* RESTORED EASTER EGG TAGLINE */}
-              <p 
-                className="text-[10px] text-indigo-600 dark:text-indigo-300 font-semibold tracking-tight italic flex items-center gap-1 group-hover:text-blue-700 transition-colors"
+              <p
+                className="text-[10px] text-mut font-medium tracking-tight italic flex items-center gap-1 group-hover:text-ink transition-colors"
                 title="« Accroche-toi à ta culotte, c'est moi qui pilote ! »"
               >
-                <span>🚀</span>
                 <span>« Accroche-toi à ta culotte, c'est moi qui pilote ! »</span>
               </p>
             </div>
@@ -93,76 +87,69 @@ export const Header: React.FC<HeaderProps> = ({
               id="refresh-data-btn"
               onClick={onRefreshData}
               disabled={isRefreshing}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer disabled:opacity-50"
+              className="p-2 rounded-ctl text-mut hover:text-ink hover:bg-hov transition-colors border border-line cursor-pointer disabled:opacity-50"
               title="Rafraîchir les données (contourne le cache)"
             >
-              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#0B2559] dark:text-blue-400' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-ink' : ''}`} strokeWidth={1.9} />
             </button>
 
-            {/* Bascule Mode Jour / Mode Nuit avec indicateur clair */}
-            <div 
-              className="flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800"
+            {/* Bascule Mode Jour / Mode Nuit */}
+            <div
+              className="flex items-center p-0.5 rounded-ctl border border-line bg-wbg"
               title={isDarkMode ? 'Mode Nuit actif (cliquer pour Mode Jour)' : 'Mode Jour actif (cliquer pour Mode Nuit)'}
             >
               <button
                 type="button"
                 id="toggle-light-mode-btn"
                 onClick={() => isDarkMode && onToggleDarkMode()}
-                className={`flex items-center space-x-1 px-2 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
-                  !isDarkMode 
-                    ? 'bg-white text-amber-600 shadow-2xs font-semibold' 
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+                className={`flex items-center space-x-1 px-2 py-1 rounded-[5px] text-xs font-semibold transition-all cursor-pointer ${
+                  !isDarkMode ? 'bg-panel text-ink' : 'text-mut hover:text-ink'
                 }`}
                 title="Passer en Mode Jour"
               >
-                <Sun className={`w-3.5 h-3.5 ${!isDarkMode ? 'text-amber-500' : 'text-slate-400'}`} />
+                <Sun className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span className="hidden md:inline text-[11px]">Jour</span>
               </button>
               <button
                 type="button"
                 id="toggle-dark-mode-btn"
                 onClick={() => !isDarkMode && onToggleDarkMode()}
-                className={`flex items-center space-x-1 px-2 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
-                  isDarkMode 
-                    ? 'bg-slate-900 text-indigo-300 shadow-2xs font-semibold' 
-                    : 'text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200'
+                className={`flex items-center space-x-1 px-2 py-1 rounded-[5px] text-xs font-semibold transition-all cursor-pointer ${
+                  isDarkMode ? 'bg-panel text-ink' : 'text-mut hover:text-ink'
                 }`}
                 title="Passer en Mode Nuit"
               >
-                <Moon className={`w-3.5 h-3.5 ${isDarkMode ? 'text-indigo-400' : 'text-slate-400'}`} />
+                <Moon className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span className="hidden md:inline text-[11px]">Nuit</span>
               </button>
             </div>
 
-            {/* Bouton Paramètres Odoo avec indicateur discret de statut */}
+            {/* Bouton Paramètres Odoo */}
             <button
               id="open-settings-btn"
               onClick={onOpenSettings}
-              className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-[#0B2559] hover:bg-[#07193D] dark:bg-blue-600 dark:hover:bg-blue-700 text-white font-medium text-xs shadow-xs transition-all cursor-pointer"
+              className="flex items-center space-x-2 px-3 py-2 rounded-ctl bg-acc text-accink font-bold text-xs transition-opacity hover:opacity-90 cursor-pointer"
               title={`Paramètres Odoo (${connectionState.isDemoMode ? 'Mode Démo Sandbox' : connectionState.isConnected ? 'Connecté' : 'Non connecté'})`}
             >
-              <span className="relative flex h-2 w-2">
-                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  connectionState.isDemoMode ? 'bg-amber-400' : connectionState.isConnected ? 'bg-emerald-400' : 'bg-rose-400'
-                }`}></span>
-                <span className={`relative inline-flex rounded-full h-2 w-2 ${
-                  connectionState.isDemoMode ? 'bg-amber-500' : connectionState.isConnected ? 'bg-emerald-500' : 'bg-rose-500'
-                }`}></span>
-              </span>
-              <Settings className="w-3.5 h-3.5" />
+              <span
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  connectionState.isDemoMode ? 'bg-accink' : connectionState.isConnected ? 'bg-ok' : 'bg-ko'
+                }`}
+              />
+              <Settings className="w-3.5 h-3.5" strokeWidth={1.9} />
               <span>Paramètres Odoo</span>
             </button>
 
             {userEmail && (
-              <div className="flex items-center space-x-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+              <div className="flex items-center space-x-2 pl-2 border-l border-line">
                 <button
                   type="button"
                   onClick={onOpenSecurity}
-                  className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs transition-colors cursor-pointer"
+                  className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-ctl bg-wbg hover:bg-hov border border-line text-ink text-xs transition-colors cursor-pointer"
                   title={`Connecté en tant que ${userEmail} • Cliquer pour modifier le mot de passe`}
                 >
-                  <User className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-                  <span className="font-medium max-w-[150px] truncate">
+                  <User className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
+                  <span className="font-semibold max-w-[150px] truncate">
                     {userName || userEmail.split('@')[0]}
                   </span>
                 </button>
@@ -173,113 +160,103 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 id="logout-btn"
                 onClick={onLogout}
-                className="p-2 rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors border border-rose-200 dark:border-rose-900/50 cursor-pointer"
+                className="p-2 rounded-ctl text-ko hover:bg-kobg transition-colors border border-line cursor-pointer"
                 title="Se déconnecter"
               >
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-4 h-4" strokeWidth={1.9} />
               </button>
             )}
           </div>
-
         </div>
       </div>
 
       {/* Navigation Sub-Bar */}
-      <div className="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+      <div className="bg-app border-t border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-2 overflow-x-auto no-scrollbar gap-2">
-            
             {/* Left: Modules & Views */}
             <div className="flex items-center space-x-1">
-              
-              {/* Home / Dashboard Tab Button */}
               <button
                 id="header-tab-home"
                 onClick={() => onSelectView('home')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeView === 'home'
-                    ? 'bg-[#0B2559] text-white dark:bg-blue-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-acc text-accink'
+                    : 'text-mut hover:text-ink hover:bg-hov'
                 }`}
               >
-                <LayoutDashboard className="w-3.5 h-3.5" />
+                <LayoutDashboard className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span>Accueil / Dashboard</span>
               </button>
 
-              {/* Bilan Facturation Tab Button */}
               <button
                 id="header-tab-billing"
                 onClick={() => onSelectView('billing')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeView === 'billing'
-                    ? 'bg-[#0B2559] text-white dark:bg-blue-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-acc text-accink'
+                    : 'text-mut hover:text-ink hover:bg-hov'
                 }`}
               >
-                <BarChart3 className="w-3.5 h-3.5" />
+                <BarChart3 className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span>Bilan Facturation</span>
               </button>
 
-              {/* Sorties d'Encours Achats Tab Button */}
               <button
                 id="header-tab-wip-outflow"
                 onClick={() => onSelectView('wip-outflow')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeView === 'wip-outflow'
-                    ? 'bg-[#0B2559] text-white dark:bg-blue-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-acc text-accink'
+                    : 'text-mut hover:text-ink hover:bg-hov'
                 }`}
                 title="Achats et sous-traitances rattachés aux ventes facturées par mois"
               >
-                <PackageMinus className="w-3.5 h-3.5 text-amber-400" />
+                <PackageMinus className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span>Sorties d'Encours Achats</span>
               </button>
 
-              {/* Report Tab Button: Affaires à Facturer */}
               <button
                 id="header-tab-report"
                 onClick={() => onSelectView('report')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeView === 'report'
-                    ? 'bg-[#0B2559] text-white dark:bg-blue-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-acc text-accink'
+                    : 'text-mut hover:text-ink hover:bg-hov'
                 }`}
               >
-                <FileSpreadsheet className="w-3.5 h-3.5" />
+                <FileSpreadsheet className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span>Affaires à Facturer</span>
               </button>
 
-              {/* Timesheets Tab Button */}
               <button
                 id="header-tab-timesheets"
                 onClick={() => onSelectView('timesheets')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeView === 'timesheets'
-                    ? 'bg-[#0B2559] text-white dark:bg-blue-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-acc text-accink'
+                    : 'text-mut hover:text-ink hover:bg-hov'
                 }`}
               >
-                <Clock className="w-3.5 h-3.5" />
+                <Clock className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span>Contrôle des Pointages</span>
               </button>
 
-              {/* Moulds Weight Check Tab Button */}
               <button
                 id="header-tab-moulds"
                 onClick={() => onSelectView('moulds')}
-                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeView === 'moulds'
-                    ? 'bg-[#0B2559] text-white dark:bg-blue-600 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+                    ? 'bg-acc text-accink'
+                    : 'text-mut hover:text-ink hover:bg-hov'
                 }`}
               >
-                <Scale className="w-3.5 h-3.5" />
+                <Scale className="w-3.5 h-3.5" strokeWidth={1.9} />
                 <span>Poids Moules Neufs</span>
               </button>
 
-              <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+              <div className="h-4 w-px bg-line mx-1" />
 
-              {/* Models Tabs */}
               {SUPPORTED_MODELS.map((m) => {
                 const isActive = activeView === 'explorer' && currentModel.id === m.id;
                 return (
@@ -290,16 +267,14 @@ export const Header: React.FC<HeaderProps> = ({
                       onSelectView('explorer');
                       onSelectModel(m);
                     }}
-                    className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`flex items-center space-x-2 px-3 py-1.5 rounded-ctl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs border border-slate-200 dark:border-slate-700'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900'
+                        ? 'bg-panel text-ink border border-line'
+                        : 'text-mut hover:text-ink hover:bg-hov'
                     }`}
                   >
                     <span>{m.name}</span>
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
-                      {m.technicalName}
-                    </span>
+                    <span className="text-[10px] text-mut">{m.technicalName}</span>
                   </button>
                 );
               })}
@@ -310,19 +285,16 @@ export const Header: React.FC<HeaderProps> = ({
                   onSelectView('explorer');
                   onOpenCustomModel();
                 }}
-                className="flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-700 transition-colors cursor-pointer"
+                className="flex items-center space-x-1 px-2.5 py-1.5 rounded-ctl text-xs font-semibold text-mut hover:text-ink hover:bg-hov border border-dashed border-line transition-colors cursor-pointer"
                 title="Interroger un autre modèle technique Odoo (ex: stock.picking, mrp.production)"
               >
-                <Plus className="w-3 h-3" />
+                <Plus className="w-3 h-3" strokeWidth={1.9} />
                 <span>Autre Modèle Odoo</span>
               </button>
             </div>
-
           </div>
         </div>
       </div>
     </header>
   );
 };
-
-

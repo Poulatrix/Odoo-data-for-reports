@@ -1,33 +1,23 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
+import {
   Receipt,
   FileSpreadsheet,
   Calendar,
-  Euro,
-  ArrowUpRight,
   ChevronDown,
   ChevronRight,
   ExternalLink,
   RefreshCw,
   Search,
-  SlidersHorizontal,
   PackageMinus,
   Sparkles,
   TrendingUp,
-  FileText,
-  Building2,
-  CheckCircle2,
   ShoppingCart,
-  Layers,
-  HelpCircle,
   X,
   Clock
 } from 'lucide-react';
-import { 
-  OdooConnectionCredentials, 
-  WipOutflowInvoiceItem, 
-  WipOutflowReportResponse, 
-  WipPurchaseDetailItem 
+import {
+  OdooConnectionCredentials,
+  WipOutflowReportResponse
 } from '../../types/odoo';
 import { odooClient } from '../../services/odooClient';
 import { exportWipPurchasesOutflowToExcel } from '../../utils/exportUtils';
@@ -156,7 +146,7 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
     if (!sanitizedRecords.length) return [];
     if (!searchQuery.trim()) return sanitizedRecords;
     const q = searchQuery.toLowerCase().trim();
-    return sanitizedRecords.filter(r => 
+    return sanitizedRecords.filter(r =>
       r.invoiceNumber.toLowerCase().includes(q) ||
       r.saleOrderName.toLowerCase().includes(q) ||
       r.partnerName.toLowerCase().includes(q) ||
@@ -196,77 +186,75 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
   const selectedMonthLabel = data?.summary.selectedMonthLabel || selectedMonthKey;
 
   return (
-    <div className="space-y-6">
-      
-      {/* Top Banner & Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center space-x-2.5">
-            <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-500 shadow-2xs">
-              <PackageMinus className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Sorties d'Encours Achats
-                </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono">
-                  Ventes Facturées
+    <div className="space-y-4">
+
+      {/* Top Action Bar */}
+      <div className="bg-panel border border-line rounded-card px-[18px] py-[14px] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+            <PackageMinus className="w-4 h-4" strokeWidth={1.9} />
+          </div>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-[14px] font-bold text-ink">
+                Sorties d'Encours Achats
+              </h2>
+              <span className="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut">
+                Ventes Facturées
+              </span>
+              {isDemo && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut">
+                  Démo Live
                 </span>
-                {isDemo && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-purple-500/10 text-purple-600 dark:text-purple-400">
-                    Démo Live
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-                Suivi mensuel des achats et sous-traitances rattachés aux affaires facturées aux clients (sortie de l'en-cours de production)
-              </p>
+              )}
             </div>
+            <p className="text-[12px] font-medium text-mut mt-0.5">
+              Suivi mensuel des achats et sous-traitances rattachés aux affaires facturées aux clients (sortie de l'en-cours de production)
+            </p>
           </div>
         </div>
 
         {/* Global Actions */}
-        <div className="flex items-center space-x-2 flex-wrap gap-y-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => loadData(true)}
             disabled={loading}
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors shadow-2xs cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-ctl border border-line bg-panel text-[12px] font-semibold text-ink hover:bg-hov transition-colors cursor-pointer disabled:opacity-60"
             title="Rafraîchir les données depuis Odoo"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-sky-500' : 'text-slate-400'}`} />
+            <RefreshCw className={`w-4 h-4 text-mut ${loading ? 'animate-spin' : ''}`} strokeWidth={1.9} />
             <span>Actualiser</span>
           </button>
 
           <button
             onClick={handleExportExcel}
             disabled={loading || isExporting || !filteredRecords.length}
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-2xs cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-ctl text-[12px] font-bold bg-acc text-accink hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50"
             title="Télécharger le classeur Excel (.xlsx) avec synthèse et détail par pièce"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5" />
-            <span>{isExporting ? 'Génération...' : "Exporter (Excel)"}</span>
+            <FileSpreadsheet className="w-4 h-4" strokeWidth={1.9} />
+            <span>{isExporting ? 'Génération...' : 'Exporter (Excel)'}</span>
           </button>
         </div>
       </div>
 
-      {/* 1. SÉLECTEUR DE PÉRIODE (UI EXPLICITE : [ Septembre 2026 | Août 2026 | Choisir un mois ]) */}
-      <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* 1. SÉLECTEUR DE PÉRIODE */}
+      <div className="px-[18px] py-[14px] rounded-card bg-panel border border-line flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-            <Calendar className="w-4 h-4 text-sky-500" />
+          <div className="flex items-center gap-2 text-[12px] font-semibold text-ink">
+            <Calendar className="w-4 h-4 text-mut" strokeWidth={1.9} />
             <span>Mois de facturation client :</span>
           </div>
 
-          {/* Quick preset buttons for recent months */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700">
+          {/* Segmented quick preset buttons */}
+          <div className="flex flex-wrap items-center gap-1 p-0.5 bg-wbg rounded-ctl border border-line">
             <button
               type="button"
               onClick={() => setSelectedMonthKey('2026-09')}
-              className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 text-[11.5px] font-semibold rounded-[5px] transition-colors cursor-pointer ${
                 selectedMonthKey === '2026-09'
-                  ? 'bg-sky-500 text-white shadow-xs font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-ink text-panel font-bold'
+                  : 'text-mut hover:text-ink'
               }`}
             >
               Septembre 2026
@@ -275,10 +263,10 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
             <button
               type="button"
               onClick={() => setSelectedMonthKey('2026-08')}
-              className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 text-[11.5px] font-semibold rounded-[5px] transition-colors cursor-pointer ${
                 selectedMonthKey === '2026-08'
-                  ? 'bg-sky-500 text-white shadow-xs font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-ink text-panel font-bold'
+                  : 'text-mut hover:text-ink'
               }`}
             >
               Août 2026
@@ -287,10 +275,10 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
             <button
               type="button"
               onClick={() => setSelectedMonthKey('2026-07')}
-              className={`px-3 py-1 text-xs font-medium rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 text-[11.5px] font-semibold rounded-[5px] transition-colors cursor-pointer ${
                 selectedMonthKey === '2026-07'
-                  ? 'bg-sky-500 text-white shadow-xs font-bold'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-ink text-panel font-bold'
+                  : 'text-mut hover:text-ink'
               }`}
             >
               Juillet 2026
@@ -302,7 +290,7 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
             <select
               value={selectedMonthKey}
               onChange={(e) => setSelectedMonthKey(e.target.value)}
-              className="pl-3 pr-8 py-1.5 text-xs font-medium rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-sky-500 cursor-pointer appearance-none"
+              className="pl-3 pr-8 py-1.5 text-[12px] font-semibold rounded-ctl bg-app border border-line text-ink focus:outline-none focus:border-ink cursor-pointer appearance-none"
             >
               <option value="" disabled>Choisir un mois...</option>
               {availableMonths.map(m => (
@@ -310,7 +298,6 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
                   {m.monthLabel} ({m.invoicesCount} facture{m.invoicesCount > 1 ? 's' : ''})
                 </option>
               ))}
-              {/* Fallback months if list is empty */}
               {availableMonths.length === 0 && (
                 <>
                   <option value="2026-09">Septembre 2026</option>
@@ -320,28 +307,28 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
                 </>
               )}
             </select>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2.5 pointer-events-none" />
+            <ChevronDown className="w-4 h-4 text-mut absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.9} />
           </div>
 
-          {/* Sélecteur de mois personnalisé (input HTML5) */}
-          <div className="flex items-center space-x-1.5 pl-1 border-l border-slate-200 dark:border-slate-800">
+          {/* Sélecteur de mois personnalisé */}
+          <div className="flex items-center pl-2 border-l border-line">
             <input
               type="month"
               value={selectedMonthKey}
               onChange={(e) => e.target.value && setSelectedMonthKey(e.target.value)}
-              className="px-2.5 py-1 text-xs font-mono font-medium rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-1 focus:ring-sky-500 cursor-pointer"
+              className="px-2.5 py-1 text-[12px] font-semibold rounded-ctl bg-app border border-line text-ink focus:outline-none focus:border-ink cursor-pointer"
               title="Sélectionner un mois/année spécifique dans le calendrier"
             />
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
-          <Clock className="w-3.5 h-3.5 text-slate-400" />
-          <span>Période active : <strong className="text-slate-900 dark:text-white">{selectedMonthLabel}</strong></span>
+        <div className="flex items-center gap-2 text-[12px] text-mut">
+          <Clock className="w-4 h-4 text-mut" strokeWidth={1.9} />
+          <span>Période active : <strong className="text-ink">{selectedMonthLabel}</strong></span>
         </div>
       </div>
 
-      {/* 2. NOUVEAU RAPPORT / WIDGET : AUGMENTATION DE L'ENCOURS (ACHATS ENGAGÉS NON FACTURÉS DU MOIS) */}
+      {/* 2. WIDGET AUGMENTATION DE L'ENCOURS */}
       <WipPurchasesInflowWidget
         credentials={credentials}
         isDemo={isDemo}
@@ -350,123 +337,120 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
         variant="banner"
       />
 
-      {/* 3. KPI BENTO CARDS : SORTIES D'ENCOURS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        {/* Card 1: Total Vente Facturée Client */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-sky-500/50 transition-colors">
-          <div className="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span className="text-[10px] font-bold uppercase tracking-wider">Ventes Facturées</span>
-            <div className="p-1.5 rounded-xl bg-sky-500/10 text-sky-500">
-              <Receipt className="w-4 h-4" />
+      {/* 3. KPI CARDS (4 neutral cards) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Card 1 */}
+        <div className="px-[18px] py-4 rounded-card bg-panel border border-line">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <Receipt className="w-4 h-4" strokeWidth={1.9} />
             </div>
+            <span className="text-[12px] font-semibold text-mut truncate">Ventes Facturées</span>
           </div>
-          <div className="text-xl sm:text-2xl font-extrabold tracking-tight font-mono text-slate-900 dark:text-white mt-1 tabular-nums">
+          <div className="text-[26px] font-extrabold tracking-[-0.03em] text-ink leading-none mt-3">
             {formatEuro(filteredTotals.sales)}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
-            Sur <strong className="text-slate-700 dark:text-slate-200">{filteredRecords.length}</strong> facture(s) émise(s)
+          <p className="text-[11.5px] font-medium text-mut mt-2.5">
+            Sur <strong className="text-ink">{filteredRecords.length}</strong> facture(s) émise(s)
           </p>
         </div>
 
-        {/* Card 2: Total Achats Sortis de l'Encours */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-amber-500/50 transition-colors">
-          <div className="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span className="text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <span>Sorties d'Encours Achats</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            </span>
-            <div className="p-1.5 rounded-xl bg-amber-500/10 text-amber-500">
-              <PackageMinus className="w-4 h-4" />
+        {/* Card 2 */}
+        <div className="px-[18px] py-4 rounded-card bg-panel border border-line">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <PackageMinus className="w-4 h-4" strokeWidth={1.9} />
             </div>
+            <span className="text-[12px] font-semibold text-mut truncate">Sorties d'Encours Achats</span>
           </div>
-          <div className="text-xl sm:text-2xl font-extrabold tracking-tight font-mono text-amber-500 mt-1 tabular-nums">
+          <div className="text-[26px] font-extrabold tracking-[-0.03em] text-ink leading-none mt-3">
             {formatEuro(filteredTotals.purchases)}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11.5px] font-medium text-mut mt-2.5">
             Coût d'achat débouclé ({filteredTotals.totalPieces} pièces fournisseurs)
           </p>
         </div>
 
-        {/* Card 3: Marge Brute Sortie (€ HT) */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-emerald-500/50 transition-colors">
-          <div className="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span className="text-[10px] font-bold uppercase tracking-wider">Marge Brute Sortie</span>
-            <div className="p-1.5 rounded-xl bg-emerald-500/10 text-emerald-500">
-              <TrendingUp className="w-4 h-4" />
+        {/* Card 3 */}
+        <div className="px-[18px] py-4 rounded-card bg-panel border border-line">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4" strokeWidth={1.9} />
             </div>
+            <span className="text-[12px] font-semibold text-mut truncate">Marge Brute Sortie</span>
           </div>
-          <div className={`text-xl sm:text-2xl font-extrabold tracking-tight font-mono mt-1 tabular-nums ${
-            filteredTotals.margin >= 0 ? 'text-emerald-500' : 'text-rose-500'
+          <div className={`text-[26px] font-extrabold tracking-[-0.03em] leading-none mt-3 ${
+            filteredTotals.margin >= 0 ? 'text-ok' : 'text-ko'
           }`}>
             {formatEuro(filteredTotals.margin)}
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11.5px] font-medium text-mut mt-2.5">
             Ventes HT - Achats rattachés
           </p>
         </div>
 
-        {/* Card 4: Taux de Marge Réalisé (%) */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-indigo-500/50 transition-colors">
-          <div className="flex items-center justify-between text-slate-400 dark:text-slate-500">
-            <span className="text-[10px] font-bold uppercase tracking-wider">Taux de Marge Réalisé</span>
-            <div className="p-1.5 rounded-xl bg-violet-500/10 text-violet-500">
-              <Sparkles className="w-4 h-4" />
+        {/* Card 4 */}
+        <div className="px-[18px] py-4 rounded-card bg-panel border border-line">
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4" strokeWidth={1.9} />
             </div>
+            <span className="text-[12px] font-semibold text-mut truncate">Taux de Marge Réalisé</span>
           </div>
-          <div className="text-xl sm:text-2xl font-extrabold tracking-tight font-mono text-violet-500 mt-1 tabular-nums">
+          <div className={`text-[26px] font-extrabold tracking-[-0.03em] leading-none mt-3 ${
+            filteredTotals.rate >= 0 ? 'text-ok' : 'text-ko'
+          }`}>
             {filteredTotals.rate.toFixed(1)}%
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11.5px] font-medium text-mut mt-2.5">
             Rentabilité des affaires facturées
           </p>
         </div>
-
       </div>
 
       {/* Search Bar & Table Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
+          <Search className="w-4 h-4 text-mut absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.9} />
           <input
             type="text"
             placeholder="Filtrer par N° facture, affaire SO, client, réf..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-9 py-2 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-sky-500 shadow-2xs"
+            className="w-full pl-9 pr-9 py-2 text-[12px] rounded-ctl bg-panel border border-line text-ink placeholder-mut focus:outline-none focus:border-ink"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-mut hover:text-ink cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" strokeWidth={1.9} />
             </button>
           )}
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={toggleExpandAll}
-            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-2xs cursor-pointer"
+            className="px-3 py-1.5 text-[12px] font-semibold rounded-ctl border border-line bg-panel text-ink hover:bg-hov transition-colors cursor-pointer"
           >
             {expandedInvoiceIds.size === filteredRecords.length ? 'Tout replier' : 'Tout déplier'}
           </button>
 
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            <strong>{filteredRecords.length}</strong> facture(s) client
+          <span className="text-[12px] font-medium text-mut">
+            <strong className="text-ink">{filteredRecords.length}</strong> facture(s) client
           </span>
         </div>
       </div>
 
       {/* Error state */}
       {error && (
-        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-200 text-xs flex items-center justify-between">
+        <div className="p-4 rounded-card bg-kobg border border-ko/30 text-ko text-[12px] flex items-center justify-between">
           <span>{error}</span>
           <button
             onClick={() => loadData(true)}
-            className="underline font-semibold cursor-pointer"
+            className="underline font-bold cursor-pointer"
           >
             Réessayer
           </button>
@@ -475,42 +459,39 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
 
       {/* Loading Skeleton */}
       {loading && !data && (
-        <div className="p-12 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-center space-y-3">
-          <RefreshCw className="w-6 h-6 text-slate-500 animate-spin mx-auto" />
-          <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+        <div className="p-12 rounded-card bg-panel border border-line text-center space-y-3">
+          <RefreshCw className="w-6 h-6 text-mut animate-spin mx-auto" strokeWidth={1.9} />
+          <p className="text-[13px] font-semibold text-ink">
             Analyse des factures clients et extraction des sorties d'encours achats...
           </p>
-          <p className="text-xs text-slate-400">
+          <p className="text-[12px] text-mut">
             Rapprochement des commandes de vente et des comptes analytiques rattachés pour {selectedMonthLabel}.
           </p>
         </div>
       )}
 
-      {/* 3. TABLEAU SYNTHÉTIQUE ET DÉTAIL DÉPLIABLE */}
+      {/* TABLEAU SYNTHÉTIQUE ET DÉTAIL DÉPLIABLE */}
       {(!loading || data) && (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
-          
+        <div className="bg-panel rounded-card border border-line overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/80 dark:bg-slate-850 border-b border-slate-200/80 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider font-semibold">
-                  <th className="py-3 px-3 w-8 text-center"></th>
-                  <th className="py-3 px-3">N° Facture Client</th>
-                  <th className="py-3 px-3">Date Facture</th>
-                  <th className="py-3 px-3">Commande / Affaire</th>
-                  <th className="py-3 px-3">Client</th>
-                  <th className="py-3 px-3 text-right">Total Vente Facturée (€)</th>
-                  <th className="py-3 px-3 text-right font-bold text-amber-700 dark:text-amber-400">
-                    Total Achats Rattachés (€)
-                  </th>
-                  <th className="py-3 px-3 text-right">Marge Brute (€ / %)</th>
-                  <th className="py-3 px-3 text-center">Action</th>
+                <tr className="bg-hov border-b border-line text-mut text-[10.5px] uppercase tracking-[0.06em] font-bold">
+                  <th className="py-[11px] px-3 w-8 text-center"></th>
+                  <th className="py-[11px] px-[18px]">N° Facture Client</th>
+                  <th className="py-[11px] px-[18px]">Date Facture</th>
+                  <th className="py-[11px] px-[18px]">Commande / Affaire</th>
+                  <th className="py-[11px] px-[18px]">Client</th>
+                  <th className="py-[11px] px-[18px] text-right">Total Vente Facturée (€)</th>
+                  <th className="py-[11px] px-[18px] text-right">Total Achats Rattachés (€)</th>
+                  <th className="py-[11px] px-[18px] text-right">Marge Brute (€ / %)</th>
+                  <th className="py-[11px] px-[18px] text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <tbody className="divide-y divide-line text-[13px]">
                 {filteredRecords.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-12 text-center text-slate-400 text-xs">
+                    <td colSpan={9} className="py-12 text-center text-mut text-[12px]">
                       Aucune facture client trouvée pour {selectedMonthLabel} correspondant aux critères.
                     </td>
                   </tr>
@@ -521,34 +502,34 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
 
                     return (
                       <React.Fragment key={item.id}>
-                        {/* Parent Row : Facture Client */}
-                        <tr 
+                        {/* Parent Row */}
+                        <tr
                           onClick={() => toggleRow(item.id)}
-                          className={`hover:bg-slate-50/70 dark:hover:bg-slate-850/60 transition-colors cursor-pointer ${
-                            isExpanded ? 'bg-amber-50/20 dark:bg-amber-950/10' : ''
+                          className={`hover:bg-hov transition-colors cursor-pointer ${
+                            isExpanded ? 'bg-hov' : ''
                           }`}
                         >
-                          <td className="py-3 px-3 text-center">
+                          <td className="py-[11px] px-3 text-center">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 toggleRow(item.id);
                               }}
-                              className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+                              className="p-1 rounded-ctl hover:bg-wbg text-mut hover:text-ink transition-colors cursor-pointer"
                               title={isExpanded ? 'Replier le détail des achats' : 'Déplier le détail des achats'}
                             >
                               {isExpanded ? (
-                                <ChevronDown className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                                <ChevronDown className="w-4 h-4 text-ink" strokeWidth={1.9} />
                               ) : (
-                                <ChevronRight className="w-4 h-4" />
+                                <ChevronRight className="w-4 h-4" strokeWidth={1.9} />
                               )}
                             </button>
                           </td>
 
                           {/* N° Facture Client */}
-                          <td className="py-3 px-3 font-semibold text-blue-600 dark:text-blue-400 font-mono">
-                            <div className="flex items-center space-x-1.5">
+                          <td className="py-[11px] px-[18px] font-bold text-ink">
+                            <div className="flex items-center gap-1.5">
                               <span>{item.invoiceNumber}</span>
                               {item.odooInvoiceUrl && (
                                 <a
@@ -556,24 +537,24 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                                  className="text-mut hover:text-ink transition-colors"
                                   title="Ouvrir la facture client dans Odoo"
                                 >
-                                  <ExternalLink className="w-3 h-3" />
+                                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.9} />
                                 </a>
                               )}
                             </div>
                           </td>
 
                           {/* Date Facture */}
-                          <td className="py-3 px-3 text-slate-600 dark:text-slate-300 font-mono">
+                          <td className="py-[11px] px-[18px] text-mut text-[12px]">
                             {item.invoiceDate}
                           </td>
 
                           {/* Commande / Affaire */}
-                          <td className="py-3 px-3">
-                            <div className="flex items-center space-x-1.5">
-                              <span className="font-semibold text-slate-900 dark:text-white">
+                          <td className="py-[11px] px-[18px]">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-bold text-ink">
                                 {item.saleOrderName}
                               </span>
                               {item.odooOrderUrl && (
@@ -582,150 +563,145 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   onClick={(e) => e.stopPropagation()}
-                                  className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                                  className="text-mut hover:text-ink transition-colors"
                                   title="Ouvrir la commande dans Odoo"
                                 >
-                                  <ExternalLink className="w-3 h-3" />
+                                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.9} />
                                 </a>
                               )}
                             </div>
                             {item.projectName && (
-                              <div className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium truncate max-w-[220px]" title={item.projectName}>
+                              <div className="text-[11px] font-medium text-mut truncate max-w-[220px]" title={item.projectName}>
                                 Projet : {item.projectName}
                               </div>
                             )}
                             {item.analyticAccountName && item.analyticAccountName !== item.projectName && (
-                              <div className="text-[10px] text-slate-400 truncate max-w-[200px]" title={item.analyticAccountName}>
+                              <div className="text-[11px] text-mut truncate max-w-[200px]" title={item.analyticAccountName}>
                                 Compte : {item.analyticAccountName}
                               </div>
                             )}
                           </td>
 
                           {/* Client */}
-                          <td className="py-3 px-3 text-slate-700 dark:text-slate-200">
-                            <div className="font-medium truncate max-w-[220px]" title={item.partnerName}>
+                          <td className="py-[11px] px-[18px] text-ink">
+                            <div className="font-semibold truncate max-w-[220px]" title={item.partnerName}>
                               {item.partnerName}
                             </div>
                             {item.clientOrderRef && (
-                              <div className="text-[10px] text-slate-400 font-mono">
+                              <div className="text-[11px] text-mut">
                                 Réf : {item.clientOrderRef}
                               </div>
                             )}
                           </td>
 
                           {/* Total Vente Facturée (€) */}
-                          <td className="py-3 px-3 text-right font-mono font-semibold text-slate-900 dark:text-white">
+                          <td className="py-[11px] px-[18px] text-right font-bold text-ink">
                             {formatEuro(item.invoicedSalesUntaxed)}
                           </td>
 
                           {/* Total Achats Rattachés (€) */}
-                          <td className="py-3 px-3 text-right font-mono font-bold text-amber-600 dark:text-amber-400">
+                          <td className="py-[11px] px-[18px] text-right font-bold text-ink">
                             {formatEuro(item.attachedPurchasesUntaxed)}
-                            <div className="text-[10px] text-slate-400 font-sans font-normal">
+                            <div className="text-[11px] text-mut font-medium">
                               {item.purchasesCount} pièce{item.purchasesCount > 1 ? 's' : ''}
                             </div>
                           </td>
 
                           {/* Marge Brute (€ / %) */}
-                          <td className="py-3 px-3 text-right font-mono">
-                            <span className={`font-semibold ${isProfitable ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                          <td className="py-[11px] px-[18px] text-right">
+                            <span className={`font-bold ${isProfitable ? 'text-ok' : 'text-ko'}`}>
                               {formatEuro(item.grossMarginUntaxed)}
                             </span>
-                            <div className={`text-[10px] font-medium ${isProfitable ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`}>
+                            <div className={`text-[11px] font-semibold ${isProfitable ? 'text-ok' : 'text-ko'}`}>
                               {item.grossMarginRate.toFixed(1)}%
                             </div>
                           </td>
 
                           {/* Action */}
-                          <td className="py-3 px-3 text-center">
+                          <td className="py-[11px] px-[18px] text-center">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 toggleRow(item.id);
                               }}
-                              className="inline-flex items-center space-x-1 px-2.5 py-1 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-ctl text-[11.5px] font-semibold bg-panel border border-line text-ink hover:bg-hov transition-colors cursor-pointer"
                             >
                               <span>{isExpanded ? 'Masquer' : 'Détail'}</span>
-                              <span className="text-[10px] text-slate-400">({item.purchasesCount})</span>
+                              <span className="text-[11px] text-mut">({item.purchasesCount})</span>
                             </button>
                           </td>
                         </tr>
 
-                        {/* Accordion Child Row : Détail des Factures & Bons de Commande Fournisseurs */}
+                        {/* Accordion Child Row */}
                         {isExpanded && (
-                          <tr className="bg-slate-50/60 dark:bg-slate-850/40 border-b border-slate-200/80 dark:border-slate-800">
-                            <td colSpan={9} className="py-3 px-4 pl-12">
-                              <div className="p-3.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-2.5">
-                                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-                                  <div className="flex items-center space-x-2 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                                    <ShoppingCart className="w-3.5 h-3.5 text-amber-500" />
+                          <tr className="bg-app border-b border-line">
+                            <td colSpan={9} className="py-3 px-[18px] pl-12">
+                              <div className="p-4 rounded-card bg-panel border border-line space-y-3">
+                                <div className="flex items-center justify-between border-b border-line pb-2.5">
+                                  <div className="flex items-center gap-2 text-[12px] font-bold text-ink">
+                                    <ShoppingCart className="w-4 h-4 text-mut" strokeWidth={1.9} />
                                     <span>
                                       Achats et coûts fournisseurs inclus dans la sortie d'encours pour l'affaire {item.saleOrderName}
                                     </span>
                                   </div>
-                                  <span className="text-[11px] text-slate-400">
-                                    Total achats dossier : <strong className="text-amber-600 dark:text-amber-400 font-mono">{formatEuro(item.attachedPurchasesUntaxed)}</strong>
+                                  <span className="text-[12px] text-mut">
+                                    Total achats dossier : <strong className="text-ink">{formatEuro(item.attachedPurchasesUntaxed)}</strong>
                                   </span>
                                 </div>
 
                                 {item.purchaseDetails.length === 0 ? (
-                                  <div className="py-4 text-center text-xs text-slate-400 italic">
+                                  <div className="py-4 text-center text-[12px] text-mut">
                                     Aucun achat ou sous-traitance fournisseur spécifique rattaché à cette affaire.
                                   </div>
                                 ) : (
                                   <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-[11px]">
+                                    <table className="w-full text-left text-[12px]">
                                       <thead>
-                                        <tr className="text-slate-400 uppercase text-[10px] border-b border-slate-100 dark:border-slate-800">
-                                          <th className="py-1.5 px-2">Type</th>
-                                          <th className="py-1.5 px-2">Réf. Pièce</th>
-                                          <th className="py-1.5 px-2">Fournisseur</th>
-                                          <th className="py-1.5 px-2">Date</th>
-                                          <th className="py-1.5 px-2">Description / Article</th>
-                                          <th className="py-1.5 px-2 text-right">Montant HT (€)</th>
-                                          <th className="py-1.5 px-2 text-center">Odoo</th>
+                                        <tr className="bg-hov text-mut uppercase text-[10.5px] font-bold tracking-[0.06em] border-b border-line">
+                                          <th className="py-2 px-3">Type</th>
+                                          <th className="py-2 px-3">Réf. Pièce</th>
+                                          <th className="py-2 px-3">Fournisseur</th>
+                                          <th className="py-2 px-3">Date</th>
+                                          <th className="py-2 px-3">Description / Article</th>
+                                          <th className="py-2 px-3 text-right">Montant HT (€)</th>
+                                          <th className="py-2 px-3 text-center">Odoo</th>
                                         </tr>
                                       </thead>
-                                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40">
+                                      <tbody className="divide-y divide-line">
                                         {item.purchaseDetails.map((piece, pIdx) => (
-                                          <tr key={`${piece.id}_${pIdx}`} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/50">
-                                            <td className="py-2 px-2">
-                                              <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
-                                                piece.type === 'vendor_bill'
-                                                  ? 'bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800'
-                                                  : piece.type === 'purchase_order'
-                                                  ? 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800'
-                                                  : 'bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800'
-                                              }`}>
+                                          <tr key={`${piece.id}_${pIdx}`} className="hover:bg-hov">
+                                            <td className="py-2 px-3">
+                                              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut">
+                                                <span className="w-1.5 h-1.5 rounded-full bg-mut" />
                                                 {piece.typeLabel}
                                               </span>
                                             </td>
-                                            <td className="py-2 px-2 font-mono font-semibold text-slate-800 dark:text-slate-200">
+                                            <td className="py-2 px-3 font-bold text-ink">
                                               {piece.reference}
                                             </td>
-                                            <td className="py-2 px-2 text-slate-700 dark:text-slate-300 font-medium">
+                                            <td className="py-2 px-3 text-ink font-medium">
                                               {piece.partnerName}
                                             </td>
-                                            <td className="py-2 px-2 text-slate-500 font-mono">
+                                            <td className="py-2 px-3 text-mut">
                                               {piece.date}
                                             </td>
-                                            <td className="py-2 px-2 text-slate-600 dark:text-slate-400">
+                                            <td className="py-2 px-3 text-mut">
                                               {piece.productLabel}
                                             </td>
-                                            <td className="py-2 px-2 text-right font-mono font-bold text-amber-600 dark:text-amber-400">
+                                            <td className="py-2 px-3 text-right font-bold text-ink">
                                               {formatEuro(piece.amountUntaxed)}
                                             </td>
-                                            <td className="py-2 px-2 text-center">
+                                            <td className="py-2 px-3 text-center">
                                               {piece.odooUrl && (
                                                 <a
                                                   href={piece.odooUrl}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 inline-flex"
+                                                  className="text-mut hover:text-ink inline-flex"
                                                   title="Voir la pièce dans Odoo"
                                                 >
-                                                  <ExternalLink className="w-3 h-3" />
+                                                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.9} />
                                                 </a>
                                               )}
                                             </td>
@@ -745,48 +721,45 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
                 )}
               </tbody>
 
-              {/* 4. LIGNE DE TOTAL EN BAS DU TABLEAU */}
+              {/* LIGNE DE TOTAL EN BAS DU TABLEAU */}
               {filteredRecords.length > 0 && (
                 <tfoot>
-                  <tr className="bg-slate-50 dark:bg-slate-850/90 text-slate-800 dark:text-slate-100 font-bold text-xs border-t-2 border-slate-200 dark:border-slate-800">
-                    <td className="py-3.5 px-3 text-center">
-                      <PackageMinus className="w-4 h-4 text-amber-500 inline" />
+                  <tr className="bg-hov text-ink font-bold text-[13px] border-t border-line">
+                    <td className="py-[11px] px-3 text-center">
+                      <PackageMinus className="w-4 h-4 text-mut inline" strokeWidth={1.9} />
                     </td>
-                    <td colSpan={4} className="py-3.5 px-3 uppercase tracking-wider text-[11px] text-slate-700 dark:text-slate-300">
+                    <td colSpan={4} className="py-[11px] px-[18px] uppercase tracking-[0.04em] text-[11.5px] text-ink">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <span>TOTAL GÉNÉRAL DES SORTIES D'ENCOURS SUR LE MOIS</span>
-                        <span className="text-[11px] font-normal text-slate-500 dark:text-slate-400 lowercase font-sans">
+                        <span className="text-[11.5px] font-medium text-mut lowercase">
                           ({filteredRecords.length} dossier{filteredRecords.length > 1 ? 's' : ''} facturé{filteredRecords.length > 1 ? 's' : ''})
                         </span>
                       </div>
                     </td>
-                    {/* Total Ventes Facturées */}
-                    <td className="py-3.5 px-3 text-right font-mono text-sm font-bold text-slate-900 dark:text-white">
+                    <td className="py-[11px] px-[18px] text-right font-bold text-ink">
                       {formatEuro(filteredTotals.sales)}
                     </td>
-                    {/* Total des achats sortis de l'encours sur le mois */}
-                    <td className="py-3.5 px-3 text-right font-mono text-sm font-bold text-amber-600 dark:text-amber-400">
+                    <td className="py-[11px] px-[18px] text-right font-bold text-ink">
                       {formatEuro(filteredTotals.purchases)}
                     </td>
-                    {/* Marge Brute Sortie (€ et %) */}
-                    <td className="py-3.5 px-3 text-right font-mono text-sm font-bold">
-                      <span className={filteredTotals.margin >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>
+                    <td className="py-[11px] px-[18px] text-right font-bold">
+                      <span className={filteredTotals.margin >= 0 ? 'text-ok' : 'text-ko'}>
                         {formatEuro(filteredTotals.margin)}
                       </span>
-                      <div className="text-[10px] text-slate-400 font-normal">
+                      <div className="text-[11px] text-mut font-medium">
                         {filteredTotals.rate.toFixed(1)}% marge
                       </div>
                     </td>
-                    <td className="py-3.5 px-3 text-center text-[10px] text-slate-500 dark:text-slate-400 font-normal font-sans">
+                    <td className="py-[11px] px-[18px] text-center text-[11.5px] text-mut font-medium">
                       {filteredTotals.totalPieces} pièces
                     </td>
                   </tr>
-                  <tr className="bg-amber-500/10 text-amber-900 dark:text-amber-200 font-bold text-xs border-t border-amber-500/20">
-                    <td colSpan={9} className="py-2.5 px-4 text-right">
-                      <span className="text-xs uppercase tracking-wide mr-2 text-slate-600 dark:text-slate-300 font-semibold">
+                  <tr className="bg-panel text-ink font-bold text-[12px] border-t border-line">
+                    <td colSpan={9} className="py-3 px-[18px] text-right">
+                      <span className="text-[11.5px] uppercase tracking-[0.04em] mr-2 text-mut font-semibold">
                         Total des achats sortis de l'encours sur le mois :
                       </span>
-                      <span className="font-mono text-amber-600 dark:text-amber-400 text-sm font-extrabold">
+                      <span className="text-ink text-[14px] font-extrabold">
                         {formatEuro(filteredTotals.purchases)}
                       </span>
                     </td>
@@ -796,23 +769,22 @@ export const WipPurchasesOutflowView: React.FC<WipPurchasesOutflowViewProps> = (
             </table>
           </div>
 
-          {/* Bottom Summary Bar with Explicit Callout */}
-          <div className="px-6 py-4 bg-amber-50/70 dark:bg-amber-950/30 border-t border-amber-200/70 dark:border-amber-900/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <div className="flex items-center space-x-2 text-amber-900 dark:text-amber-200">
-              <span className="font-semibold">Bilan de clôture de l'en-cours :</span>
+          {/* Bottom Summary Bar */}
+          <div className="px-[18px] py-3.5 bg-hov border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px]">
+            <div className="flex items-center gap-2 text-ink">
+              <span className="font-semibold text-mut">Bilan de clôture de l'en-cours :</span>
               <span>
                 <strong>Total des achats sortis de l'encours sur le mois :</strong>{' '}
-                <span className="font-mono text-amber-700 dark:text-amber-300 font-bold text-sm">
+                <span className="text-ink font-extrabold text-[14px]">
                   {formatEuro(filteredTotals.purchases)}
                 </span>
               </span>
             </div>
 
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              Mois : <strong>{selectedMonthLabel}</strong> • Données conformes à la facturation Odoo Live
+            <div className="text-[11.5px] text-mut">
+              Mois : <strong className="text-ink">{selectedMonthLabel}</strong> · Données conformes à la facturation Odoo Live
             </div>
           </div>
-
         </div>
       )}
 

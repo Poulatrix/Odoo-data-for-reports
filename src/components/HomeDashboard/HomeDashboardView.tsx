@@ -1,24 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  FileSpreadsheet, 
-  Clock, 
-  Scale, 
-  Receipt, 
-  BarChart3, 
-  TrendingUp, 
-  CheckCircle2, 
-  AlertTriangle, 
-  ExternalLink, 
-  Sparkles, 
-  RefreshCw, 
-  ChevronRight, 
-  Calendar,
-  Layers,
-  ArrowRight,
-  PackageMinus,
-  ShoppingCart,
-  Check,
-  Info
+import {
+  FileSpreadsheet,
+  Clock,
+  Scale,
+  Receipt,
+  BarChart3,
+  ExternalLink,
+  ShoppingCart
 } from 'lucide-react';
 import { OdooConnectionCredentials } from '../../types/odoo';
 import { odooClient } from '../../services/odooClient';
@@ -51,12 +39,10 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
   const [timesheetSummary, setTimesheetSummary] = useState<any>(null);
   const [mouldWeightSummary, setMouldWeightSummary] = useState<any>(null);
   const [mouldAnomalies, setMouldAnomalies] = useState<any[]>([]);
-  const [recentDossiers, setRecentDossiers] = useState<any[]>([]);
+  const [_recentDossiers, setRecentDossiers] = useState<any[]>([]);
 
   const [selectedMonth, setSelectedMonth] = useState<string>('Septembre 2026');
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [easterEggActive, setEasterEggActive] = useState<boolean>(false);
-  const [showInflowDetail, setShowInflowDetail] = useState<boolean>(false);
+  const [_isLoading, setIsLoading] = useState<boolean>(true);
 
   const loadAllDashboardData = async (forceRefresh: boolean = false) => {
     setIsLoading(true);
@@ -130,59 +116,47 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
     year: 'numeric'
   }).format(new Date());
 
-  // Capitalize first letter of date
   const dateStr = todayFormatted.charAt(0).toUpperCase() + todayFormatted.slice(1);
-
-  // Month selector presets matching mockup
   const months = ['Septembre 2026', 'Août 2026', 'Juillet 2026'];
 
+  const complianceRate = timesheetSummary?.overallComplianceRate ?? 92;
+  const missingDays = timesheetSummary?.totalMissingDays ?? 8;
+  const mouldsAnomalyCount = mouldWeightSummary?.anomaliesCount || mouldAnomalies.length || 2;
+
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-4">
 
-      {/* TOP HEADER SECTION MATCHING MOCKUP */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="flex items-start sm:items-center gap-4">
-          <div className="hidden sm:flex w-[112px] h-[48px] rounded-2xl bg-white border border-slate-200/90 dark:border-slate-700/80 shadow-xs overflow-hidden shrink-0 items-center justify-center">
-            <img
-              src="/assets/aistudio/odoo-data-report_0b974500.png"
-              alt="Logo Odoo Data Report"
-              className="w-full h-full object-cover object-center"
-            />
+      {/* COMPACT WELCOME & MONTH SEGMENTED BAR */}
+      <div className="bg-panel border border-line rounded-card px-[18px] py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-okbg text-ok">
+              <span className="w-1.5 h-1.5 rounded-full bg-ok" />
+              <span>Cockpit Odoo Live</span>
+            </span>
+            <span className="text-[11.5px] font-medium text-mut">{dateStr}</span>
           </div>
-          <div>
-            {/* Status pill & date */}
-            <div className="flex items-center space-x-2 text-xs mb-1">
-              <span className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Cockpit Odoo Live</span>
-              </span>
-              <span className="text-slate-400 dark:text-slate-500 font-medium">{dateStr}</span>
-            </div>
-
-            {/* Greeting title */}
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Bonjour {userName || 'Nicolas Hubert (Ecomi)'}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Consolidation en temps réel des affaires, encours d'achats, pointages et conformité logistique.
-            </p>
-          </div>
+          <p className="text-[14px] font-bold text-ink truncate">
+            Bonjour {userName || 'Nicolas Hubert (Ecomi)'}
+          </p>
+          <p className="text-[11.5px] font-medium text-mut mt-0.5">
+            Consolidation en temps réel des affaires, encours d&apos;achats, pointages et conformité logistique.
+          </p>
         </div>
 
-        {/* Month Selector Pills */}
-        <div className="flex items-center space-x-1.5 p-1 bg-white dark:bg-slate-900/60 rounded-full border border-slate-200/80 dark:border-slate-800 shadow-2xs self-start lg:self-center">
+        {/* Segmented Control */}
+        <div className="inline-flex items-center p-0.5 bg-wbg border border-line rounded-ctl self-start lg:self-center shrink-0">
           {months.map((m) => {
             const isActive = selectedMonth === m;
             return (
               <button
                 key={m}
+                type="button"
                 onClick={() => setSelectedMonth(m)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-[5px] text-[11.5px] font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-sky-500 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80'
+                    ? 'bg-ink text-panel'
+                    : 'text-mut hover:text-ink'
                 }`}
               >
                 {m}
@@ -192,161 +166,169 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
         </div>
       </div>
 
-      {/* 4 BENTO METRIC CARDS MATCHING MOCKUP */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        
+      {/* 4 NEUTRAL KPI CARDS */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
         {/* CARD 1: VENTES FACTURÉES */}
-        <div 
+        <div
           onClick={() => onNavigate('billing')}
-          className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-sky-500/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+          className="bg-panel border border-line rounded-card px-[18px] py-4 hover:border-ink/40 transition-colors cursor-pointer flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500 font-sans">
-                Ventes Facturées
-              </span>
-              <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <TrendingUp className="w-3 h-3" />
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+                  <Receipt className="w-4 h-4" strokeWidth={1.9} />
+                </div>
+                <span className="text-[12px] font-semibold text-mut truncate">
+                  Ventes Facturées
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-okbg text-ok shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-ok" />
                 <span>+13.2%</span>
               </span>
             </div>
 
-            <div className="mt-3.5">
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
-                {billingSummary ? formatEuros(billingSummary.totalSalesUntaxed, 2) : '1 131 362,71 €'}
-              </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                {billingSummary?.totalDossiersCount || 184} factures clients (Consolidé)
-              </p>
+            <div className="mt-3 text-[26px] font-extrabold tracking-[-0.03em] text-ink leading-none">
+              {billingSummary ? formatEuros(billingSummary.totalSalesUntaxed, 2) : '1 131 362,71 €'}
             </div>
           </div>
 
-          <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:text-sky-500 transition-colors">
-            <span>
-              Marge Nette : <strong className="text-emerald-500 font-mono">+{billingSummary ? formatEuros(billingSummary.totalNetMarginUntaxed, 0) : '149 105 €'}</strong>
+          <div className="mt-3 pt-2.5 border-t border-line flex items-center justify-between gap-2 text-[11.5px] font-medium text-mut">
+            <span>{billingSummary?.totalDossiersCount || 184} factures clients (Consolidé)</span>
+            <span className="font-bold text-ok">
+              +{billingSummary ? formatEuros(billingSummary.totalNetMarginUntaxed, 0) : '149 105 €'}
             </span>
-            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
           </div>
         </div>
 
         {/* CARD 2: ENCOURS ACHATS */}
-        <div 
+        <div
           onClick={() => onNavigate('wip-outflow')}
-          className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-amber-500/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+          className="bg-panel border border-line rounded-card px-[18px] py-4 hover:border-ink/40 transition-colors cursor-pointer flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500 font-sans">
-                Encours Achats
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                Septembre
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+                  <ShoppingCart className="w-4 h-4" strokeWidth={1.9} />
+                </div>
+                <span className="text-[12px] font-semibold text-mut truncate">
+                  Encours Achats
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut shrink-0">
+                {selectedMonth.split(' ')[0]}
               </span>
             </div>
 
-            <div className="mt-3.5">
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
-                {wipOutflowSummary ? formatEuros(wipOutflowSummary.totalPurchasesOutflowUntaxed, 2) : '21 273,07 €'}
-              </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                Coût d'achat débouclé ({wipOutflowSummary?.totalInvoicesCount || 39} pièces)
-              </p>
+            <div className="mt-3 text-[26px] font-extrabold tracking-[-0.03em] text-ink leading-none">
+              {wipOutflowSummary ? formatEuros(wipOutflowSummary.totalPurchasesOutflowUntaxed, 2) : '21 273,07 €'}
             </div>
           </div>
 
-          <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:text-amber-500 transition-colors">
-            <span>
-              Marge Brute : <strong className="text-slate-900 dark:text-white font-mono">{wipOutflowSummary?.overallMarginRate || '83.9'}%</strong>
+          <div className="mt-3 pt-2.5 border-t border-line flex items-center justify-between gap-2 text-[11.5px] font-medium text-mut">
+            <span>Coût d&apos;achat débouclé ({wipOutflowSummary?.totalInvoicesCount || 39} pièces)</span>
+            <span className="font-bold text-ink">
+              Marge Brute : {wipOutflowSummary?.overallMarginRate || '83.9'}%
             </span>
-            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
           </div>
         </div>
 
         {/* CARD 3: AFFAIRES À FACTURER */}
-        <div 
+        <div
           onClick={() => onNavigate('report')}
-          className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-sky-500/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+          className="bg-panel border border-line rounded-card px-[18px] py-4 hover:border-ink/40 transition-colors cursor-pointer flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500 font-sans">
-                Affaires à Facturer
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 font-mono">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+                  <FileSpreadsheet className="w-4 h-4" strokeWidth={1.9} />
+                </div>
+                <span className="text-[12px] font-semibold text-mut truncate">
+                  Affaires à Facturer
+                </span>
+              </div>
+              <span className="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut shrink-0">
                 {uninvoicedSummary?.totalOrdersCount || 82} Affaires
               </span>
             </div>
 
-            <div className="mt-3.5">
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
-                {uninvoicedSummary ? formatEuros(uninvoicedSummary.totalSalesUntaxed, 0) : '514 323 €'}
-              </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                {uninvoicedSummary ? `${Number(uninvoicedSummary.totalTimesheetHours).toFixed(1)}h` : '3 018.9h'} prestées rattachées
-              </p>
+            <div className="mt-3 text-[26px] font-extrabold tracking-[-0.03em] text-ink leading-none">
+              {uninvoicedSummary ? formatEuros(uninvoicedSummary.totalSalesUntaxed, 0) : '514 323 €'}
             </div>
           </div>
 
-          <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 group-hover:text-sky-500 transition-colors">
+          <div className="mt-3 pt-2.5 border-t border-line flex items-center justify-between gap-2 text-[11.5px] font-medium text-mut">
             <span>
-              Valo heures : <strong className="text-slate-900 dark:text-white font-mono">{uninvoicedSummary ? `${(uninvoicedSummary.totalValuation77_76 / 1000).toFixed(1)}k €` : '234.7k €'}</strong>
+              {uninvoicedSummary ? `${Number(uninvoicedSummary.totalTimesheetHours).toFixed(1)}h` : '3 018.9h'} prestées rattachées
             </span>
-            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+            <span className="font-bold text-ink">
+              Valo heures : {uninvoicedSummary ? `${(uninvoicedSummary.totalValuation77_76 / 1000).toFixed(1)}k €` : '234.7k €'}
+            </span>
           </div>
         </div>
 
         {/* CARD 4: POINTAGES RH */}
-        <div 
+        <div
           onClick={() => onNavigate('timesheets')}
-          className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs hover:border-violet-500/50 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+          className="bg-panel border border-line rounded-card px-[18px] py-4 hover:border-ink/40 transition-colors cursor-pointer flex flex-col justify-between"
         >
           <div>
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500 font-sans">
-                Pointages RH
-              </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono">
-                {timesheetSummary?.totalMissingDays || 8} à vérifier
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" strokeWidth={1.9} />
+                </div>
+                <span className="text-[12px] font-semibold text-mut truncate">
+                  Pointages RH
+                </span>
+              </div>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold shrink-0 ${
+                  missingDays > 0 ? 'bg-kobg text-ko' : 'bg-okbg text-ok'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${missingDays > 0 ? 'bg-ko' : 'bg-ok'}`} />
+                <span>{missingDays} à vérifier</span>
               </span>
             </div>
 
-            <div className="mt-3.5">
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
-                {timesheetSummary ? `${timesheetSummary.overallComplianceRate}%` : '92%'}
-              </div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                Taux de conformité matricielle
-              </p>
+            <div className="mt-3 text-[26px] font-extrabold tracking-[-0.03em] text-ink leading-none">
+              {complianceRate}%
             </div>
           </div>
 
-          <div className="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center space-x-3">
-            <div className="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div 
-                className="h-full bg-sky-500 rounded-full transition-all duration-500"
-                style={{ width: `${timesheetSummary?.overallComplianceRate || 92}%` }}
+          <div className="mt-3 pt-2.5 border-t border-line space-y-1.5">
+            <div className="flex items-center justify-between text-[11.5px] font-medium text-mut">
+              <span>Taux de conformité matricielle</span>
+              <span className="font-bold text-ink">8/10</span>
+            </div>
+            <div className="w-full h-[5px] rounded-[3px] bg-wbg overflow-hidden">
+              <div
+                className="h-full bg-acc transition-all duration-300"
+                style={{ width: `${Math.min(100, Math.max(0, complianceRate))}%` }}
               />
             </div>
-            <span className="text-xs font-mono font-semibold text-slate-400 dark:text-slate-500 shrink-0">
-              8/10
-            </span>
           </div>
         </div>
 
       </div>
 
-      {/* TWO-COLUMN SECTION MATCHING MOCKUP */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
+      {/* TWO-COLUMN SECTION */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
         {/* LEFT COLUMN: SYNTHÈSE DES AFFAIRES À FACTURER (8 COLS) */}
-        <div className="lg:col-span-8 bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-          
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="lg:col-span-8 bg-panel border border-line rounded-card overflow-hidden">
+
+          <div className="px-[18px] py-3.5 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-[14px] font-bold text-ink">
                 Synthèse des Affaires à Facturer
               </h2>
-              <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+              <p className="text-[11.5px] font-medium text-mut mt-0.5">
                 Commandes de vente non soldées et valorisation des encours
               </p>
             </div>
@@ -354,27 +336,25 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('report')}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer self-start sm:self-center"
+              className="px-3 py-1.5 rounded-ctl text-[12px] font-semibold bg-panel hover:bg-hov border border-line text-ink transition-colors cursor-pointer self-start sm:self-center"
             >
               Voir tout ({uninvoicedSummary?.totalOrdersCount || 82})
             </button>
           </div>
 
-          {/* Table matching mockup */}
-          <div className="overflow-x-auto rounded-xl">
-            <table className="w-full text-left text-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-100 dark:border-slate-800/80 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                  <th className="py-3 px-3">Référence & Client</th>
-                  <th className="py-3 px-3 text-right">Vente HT</th>
-                  <th className="py-3 px-3 text-right">Heures</th>
-                  <th className="py-3 px-3 text-right">Valo 77.76€</th>
-                  <th className="py-3 px-3 text-center">Statut</th>
+                <tr className="bg-hov border-b border-line text-[10.5px] font-bold text-mut uppercase tracking-[0.06em]">
+                  <th className="px-[18px] py-2.5">Référence & Client</th>
+                  <th className="px-[18px] py-2.5 text-right">Vente HT</th>
+                  <th className="px-[18px] py-2.5 text-right">Heures</th>
+                  <th className="px-[18px] py-2.5 text-right">Valo 77.76€</th>
+                  <th className="px-[18px] py-2.5 text-right">Statut</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <tbody className="divide-y divide-line">
                 {uninvoicedOrders.length === 0 ? (
-                  // Fallback sample rows identical to mockup if still loading
                   [
                     { ref: 'FMF269999', client: 'ECOMI - BE01', sales: 0, hours: 3, valo: 233.28 },
                     { ref: 'FMF261105', client: 'Feronyl SA', sales: 0, hours: 0, valo: 0.00 },
@@ -382,30 +362,30 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
                     { ref: 'FMF261102', client: 'NUTRIPACK OUEST - FR15', sales: 0, hours: 2, valo: 155.52 },
                     { ref: 'FMF261101', client: 'DELTA PLASTICS SA', sales: 0, hours: 15, valo: 1166.40 }
                   ].map((row) => (
-                    <tr 
+                    <tr
                       key={row.ref}
                       onClick={() => onNavigate('report')}
-                      className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                      className="hover:bg-hov transition-colors cursor-pointer"
                     >
-                      <td className="py-3.5 px-3">
-                        <div className="flex items-center space-x-1.5">
-                          <span className="font-bold text-slate-900 dark:text-white font-mono">{row.ref}</span>
-                          <ExternalLink className="w-3 h-3 text-slate-400" />
+                      <td className="px-[18px] py-[11px]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[13px] font-bold text-ink">{row.ref}</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
                         </div>
-                        <div className="text-[11px] text-slate-400">{row.client}</div>
+                        <div className="text-[11px] font-medium text-mut">{row.client}</div>
                       </td>
-                      <td className="py-3.5 px-3 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                      <td className="px-[18px] py-[11px] text-right text-[13px] font-bold text-ink">
                         {formatEuros(row.sales)}
                       </td>
-                      <td className="py-3.5 px-3 text-right font-mono text-slate-600 dark:text-slate-300">
+                      <td className="px-[18px] py-[11px] text-right text-[12.5px] font-medium text-mut">
                         {row.hours} h
                       </td>
-                      <td className="py-3.5 px-3 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                      <td className="px-[18px] py-[11px] text-right text-[13px] font-bold text-ink">
                         {formatEuros(row.valo)}
                       </td>
-                      <td className="py-3.5 px-3 text-center">
-                        <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                      <td className="px-[18px] py-[11px] text-right">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut">
+                          <span className="w-1.5 h-1.5 rounded-full bg-mut" />
                           <span>À facturer</span>
                         </span>
                       </td>
@@ -417,32 +397,32 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
                     const hours = Number(r.totalHours) || 0;
                     const valo = r.valuation77_76 || (hours * 77.76);
                     return (
-                      <tr 
+                      <tr
                         key={r.id}
                         onClick={() => onNavigate('report')}
-                        className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                        className="hover:bg-hov transition-colors cursor-pointer"
                       >
-                        <td className="py-3.5 px-3">
-                          <div className="flex items-center space-x-1.5">
-                            <span className="font-bold text-slate-900 dark:text-white font-mono">{r.name}</span>
-                            <ExternalLink className="w-3 h-3 text-slate-400" />
+                        <td className="px-[18px] py-[11px]">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-[13px] font-bold text-ink">{r.name}</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-mut" strokeWidth={1.9} />
                           </div>
-                          <div className="text-[11px] text-slate-400 truncate max-w-[220px]" title={clientName}>
+                          <div className="text-[11px] font-medium text-mut truncate max-w-[220px]" title={clientName}>
                             {clientName}
                           </div>
                         </td>
-                        <td className="py-3.5 px-3 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                        <td className="px-[18px] py-[11px] text-right text-[13px] font-bold text-ink">
                           {formatEuros(r.amount_untaxed)}
                         </td>
-                        <td className="py-3.5 px-3 text-right font-mono text-slate-600 dark:text-slate-300">
+                        <td className="px-[18px] py-[11px] text-right text-[12.5px] font-medium text-mut">
                           {Math.round(hours)} h
                         </td>
-                        <td className="py-3.5 px-3 text-right font-mono font-bold text-slate-800 dark:text-slate-200">
+                        <td className="px-[18px] py-[11px] text-right text-[13px] font-bold text-ink">
                           {formatEuros(valo)}
                         </td>
-                        <td className="py-3.5 px-3 text-center">
-                          <span className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                        <td className="px-[18px] py-[11px] text-right">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-wbg text-mut">
+                            <span className="w-1.5 h-1.5 rounded-full bg-mut" />
                             <span>À facturer</span>
                           </span>
                         </td>
@@ -457,113 +437,122 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
         </div>
 
         {/* RIGHT COLUMN: CONTRÔLE MOULES NEUFS & ACCÈS DIRECTS (4 COLS) */}
-        <div className="lg:col-span-4 space-y-5">
-          
-          {/* Bento Card: Contrôle Moules Neufs */}
-          <div className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
-            
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  Contrôle Moules Neufs
-                </h3>
-              </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono">
-                {mouldWeightSummary?.anomaliesCount || mouldAnomalies.length || 2} Anomalies
+        <div className="lg:col-span-4 space-y-4">
+
+          {/* Panel: Contrôle Moules Neufs */}
+          <div className="bg-panel border border-line rounded-card overflow-hidden">
+
+            <div className="px-[18px] py-3.5 border-b border-line flex items-center justify-between gap-2">
+              <h3 className="text-[14px] font-bold text-ink">
+                Contrôle Moules Neufs
+              </h3>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold ${
+                  mouldsAnomalyCount > 0 ? 'bg-kobg text-ko' : 'bg-okbg text-ok'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${mouldsAnomalyCount > 0 ? 'bg-ko' : 'bg-ok'}`} />
+                <span>{mouldsAnomalyCount} Anomalies</span>
               </span>
             </div>
 
-            <p className="text-xs text-slate-400 dark:text-slate-500">
-              Moules neufs nécessitant la saisie du poids logistique en usine.
-            </p>
+            <div className="px-[18px] py-4 space-y-3">
+              <p className="text-[12px] font-medium text-mut">
+                Moules neufs nécessitant la saisie du poids logistique en usine.
+              </p>
 
-            {/* List of anomalies */}
-            <div className="space-y-2.5 pt-1">
-              {mouldAnomalies.length > 0 ? (
-                mouldAnomalies.map((anom, idx) => (
-                  <div 
-                    key={idx}
-                    onClick={() => onNavigate('moulds')}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 hover:border-rose-400 transition-colors cursor-pointer"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-rose-500 font-mono">
-                        {anom.orderName || 'FMF261027'}
-                      </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                        {anom.productName || 'CP1120 - Canolones X6 1 Em...'}
-                      </p>
+              {/* List of anomalies */}
+              <div className="space-y-2">
+                {mouldAnomalies.length > 0 ? (
+                  mouldAnomalies.map((anom, idx) => (
+                    <div
+                      key={idx}
+                      onClick={() => onNavigate('moulds')}
+                      className="p-2.5 rounded-ctl bg-hov border border-line hover:border-ko transition-colors cursor-pointer flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[12.5px] font-bold text-ko">
+                          {anom.orderName || 'FMF261027'}
+                        </p>
+                        <p className="text-[11px] font-medium text-mut truncate">
+                          {anom.productName || 'CP1120 - Canolones X6 1 Em...'}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-kobg text-ko shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-ko" />
+                        <span>0 kg</span>
+                      </span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0 font-mono">
-                      0 kg
-                    </span>
-                  </div>
-                ))
-              ) : (
-                <>
-                  <div 
-                    onClick={() => onNavigate('moulds')}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 hover:border-rose-400 transition-colors cursor-pointer"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-rose-500 font-mono">FMF261027</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                        CP1120 - Canolones X6 1 Em...
-                      </p>
+                  ))
+                ) : (
+                  <>
+                    <div
+                      onClick={() => onNavigate('moulds')}
+                      className="p-2.5 rounded-ctl bg-hov border border-line hover:border-ko transition-colors cursor-pointer flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[12.5px] font-bold text-ko">FMF261027</p>
+                        <p className="text-[11px] font-medium text-mut truncate">
+                          CP1120 - Canolones X6 1 Em...
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-kobg text-ko shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-ko" />
+                        <span>0 kg</span>
+                      </span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0 font-mono">
-                      0 kg
-                    </span>
-                  </div>
 
-                  <div 
-                    onClick={() => onNavigate('moulds')}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 hover:border-rose-400 transition-colors cursor-pointer"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-rose-500 font-mono">FMF260921</p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                        CP 1118 GL14H58
-                      </p>
+                    <div
+                      onClick={() => onNavigate('moulds')}
+                      className="p-2.5 rounded-ctl bg-hov border border-line hover:border-ko transition-colors cursor-pointer flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[12.5px] font-bold text-ko">FMF260921</p>
+                        <p className="text-[11px] font-medium text-mut truncate">
+                          CP 1118 GL14H58
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[5px] text-[11px] font-bold bg-kobg text-ko shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-ko" />
+                        <span>0 kg</span>
+                      </span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 shrink-0 font-mono">
-                      0 kg
-                    </span>
-                  </div>
-                </>
-              )}
+                  </>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('moulds')}
+                className="w-full py-2 px-3 rounded-ctl bg-panel hover:bg-hov border border-line text-[12px] font-semibold text-ink transition-colors cursor-pointer"
+              >
+                Vérifier la conformité logistique
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('moulds')}
-              className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-            >
-              Vérifier la conformité logistique
-            </button>
           </div>
 
-          {/* Bento Card: Accès Directs Modules (2x2 Grid) */}
-          <div className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              Accès Directs Modules
-            </h3>
+          {/* Panel: Accès Directs Modules (2x2 Grid) */}
+          <div className="bg-panel border border-line rounded-card overflow-hidden">
+            <div className="px-[18px] py-3.5 border-b border-line">
+              <h3 className="text-[14px] font-bold text-ink">
+                Accès Directs Modules
+              </h3>
+            </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              
+            <div className="px-[18px] py-4 grid grid-cols-2 gap-2.5">
+
               <button
                 type="button"
                 onClick={() => onNavigate('billing')}
-                className="p-3 rounded-xl border border-slate-200/70 dark:border-slate-800 hover:border-sky-500/40 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all cursor-pointer group"
+                className="p-3 rounded-ctl border border-line bg-hov hover:border-ink/40 text-left transition-colors cursor-pointer"
               >
-                <div className="p-1.5 rounded-lg bg-sky-500/10 text-sky-500 w-fit mb-2 group-hover:scale-110 transition-transform">
-                  <BarChart3 className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center mb-2">
+                  <BarChart3 className="w-4 h-4" strokeWidth={1.9} />
                 </div>
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-[12.5px] font-bold text-ink">
                   Bilan Factures
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[11px] font-medium text-mut">
                   Mensuel HT
                 </p>
               </button>
@@ -571,15 +560,15 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('wip-outflow')}
-                className="p-3 rounded-xl border border-slate-200/70 dark:border-slate-800 hover:border-amber-500/40 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all cursor-pointer group"
+                className="p-3 rounded-ctl border border-line bg-hov hover:border-ink/40 text-left transition-colors cursor-pointer"
               >
-                <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-500 w-fit mb-2 group-hover:scale-110 transition-transform">
-                  <ShoppingCart className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center mb-2">
+                  <ShoppingCart className="w-4 h-4" strokeWidth={1.9} />
                 </div>
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-[12.5px] font-bold text-ink">
                   Encours
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[11px] font-medium text-mut">
                   Achats clients
                 </p>
               </button>
@@ -587,15 +576,15 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('timesheets')}
-                className="p-3 rounded-xl border border-slate-200/70 dark:border-slate-800 hover:border-violet-500/40 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all cursor-pointer group"
+                className="p-3 rounded-ctl border border-line bg-hov hover:border-ink/40 text-left transition-colors cursor-pointer"
               >
-                <div className="p-1.5 rounded-lg bg-violet-500/10 text-violet-500 w-fit mb-2 group-hover:scale-110 transition-transform">
-                  <Clock className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center mb-2">
+                  <Clock className="w-4 h-4" strokeWidth={1.9} />
                 </div>
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-[12.5px] font-bold text-ink">
                   Pointages RH
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[11px] font-medium text-mut">
                   Audits heures
                 </p>
               </button>
@@ -603,15 +592,15 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('moulds')}
-                className="p-3 rounded-xl border border-slate-200/70 dark:border-slate-800 hover:border-emerald-500/40 bg-slate-50/50 dark:bg-slate-800/40 text-left transition-all cursor-pointer group"
+                className="p-3 rounded-ctl border border-line bg-hov hover:border-ink/40 text-left transition-colors cursor-pointer"
               >
-                <div className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-500 w-fit mb-2 group-hover:scale-110 transition-transform">
-                  <Scale className="w-4 h-4" />
+                <div className="w-7 h-7 rounded-ctl bg-accsoft text-accsoftink flex items-center justify-center mb-2">
+                  <Scale className="w-4 h-4" strokeWidth={1.9} />
                 </div>
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                <p className="text-[12.5px] font-bold text-ink">
                   Poids Moules
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[11px] font-medium text-mut">
                   Logistique
                 </p>
               </button>
@@ -623,13 +612,13 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
 
       </div>
 
-      {/* DISCREET AUGMENTATION DE L'ENCOURS SECTION (ACHATS DU MOIS >= 500 €) */}
-      <div className="pt-2">
+      {/* AUGMENTATION DE L'ENCOURS SECTION */}
+      <div>
         <WipPurchasesInflowWidget
           credentials={credentials}
           isDemo={isDemo}
           variant="card"
-          className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-md"
+          className="bg-panel"
         />
       </div>
 
